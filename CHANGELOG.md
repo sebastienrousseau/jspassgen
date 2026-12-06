@@ -7,6 +7,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- npm overrides raise `glob` to ^14.0.6 and `minimatch` to ^11.0.9 and
+  add `cross-spawn` ^7.1.2, moving `package-lock.json` off glob 14.0.3
+  (GHSA-qxr8-q827-836c), minimatch 11.0.3 (GHSA-cf2h-pxjq-68xw) and
+  cross-spawn 7.0.6 (GHSA-m6qr-m48x-3xhh). minimatch 11.0.9 moves
+  `@isaacs/nonrecursive-glob-match` from 1.0.3 to 1.1.0.
+
+### Changed
+
+- Development dependencies: `@babel/cli` and `@babel/preset-env` move
+  to 8.1.4, dropping four polyfill packages preset-env no longer uses,
+  and `fast-check` to 4.11.0.
+
 ## [0.0.24] - 2026-11-21
 
 ### Added
