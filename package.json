@@ -211,8 +211,9 @@
     "chokidar": "^4.0.3",
     "source-map-js": "^1.2.2",
     "markdown-it": "^14.3.3",
-    "minimatch": "^11.0.1",
-    "glob": "^14.0.2"
+    "minimatch": "^11.0.9",
+    "glob": "^14.0.6",
+    "cross-spawn": "^7.1.2"
   },
   "mocha": {
     "diff": true,
