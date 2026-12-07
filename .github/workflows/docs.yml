@@ -1,0 +1,71 @@
+# Deploys the web UI to Cloudflare Workers static assets (wrangler.jsonc).
+#
+# main deploys production, the jspassgen-docs Worker on the route
+# docs.jspassgen.com/*; a pushed feat/** branch deploys the workers.dev
+# preview, jspassgen-docs-preview; a pull request builds only, since a
+# fork's pull request gets no secrets. The site is built from the commit
+# (npm run web:build) into dist/web, which wrangler.jsonc publishes with
+# a 404 page served as 404 and the security headers in _headers.
+#
+# doc.jspassgen.com, the old GitHub Pages host, answers with a 301 to
+# the same path on docs.jspassgen.com from a Cloudflare redirect rule.
+name: Documentation
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_VERSION: "4.168.0"
+
+jobs:
+  deploy:
+    name: Build and deploy the web UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use Node.js 24.x
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24.x
+          package-manager-cache: false
+      - name: Install dependencies
+        run: npm ci
+      - name: Build the web UI
+        run: npm run web:build
+      - name: Record the deployed tree
+        run: |
+          set -euo pipefail
+          (cd dist/web && find . -type f -print0 | sort -z | xargs -0 sha256sum) | tee "$RUNNER_TEMP/site.sha256"
+      - name: Check the configuration
+        run: npx --yes "wrangler@$WRANGLER_VERSION" deploy --dry-run --env=production
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PRODUCTION: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::the deploy needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets"
+            exit 1
+          fi
+          target=""
+          [ "$PRODUCTION" = true ] && target=production
+          npx --yes "wrangler@$WRANGLER_VERSION" deploy --env="$target"

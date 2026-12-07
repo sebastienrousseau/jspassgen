@@ -1,0 +1,26 @@
+// Cloudflare Workers static assets for the web UI at docs.jspassgen.com.
+// No Worker script: `npm run web:build` writes dist/web and
+// .github/workflows/docs.yml deploys it. The top level is the
+// workers.dev preview (jspassgen-docs-preview); `--env production` is
+// the Worker bound to the docs.jspassgen.com route.
+{
+  "name": "jspassgen-docs-preview",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": {
+    "directory": "./dist/web",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "env": {
+    "production": {
+      "name": "jspassgen-docs",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "docs.jspassgen.com/*", "zone_name": "jspassgen.com" },
+      ],
+    },
+  },
+}

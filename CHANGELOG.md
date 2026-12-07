@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- npm override raises `minimatch` to ^11.0.10, moving the lockfile
+  off 11.0.9 (GHSA-3924-r96c-gp9w).
 - npm overrides raise `glob` to ^14.0.6 and `minimatch` to ^11.0.9 and
   add `cross-spawn` ^7.1.2, moving `package-lock.json` off glob 14.0.3
   (GHSA-qxr8-q827-836c), minimatch 11.0.3 (GHSA-cf2h-pxjq-68xw) and
@@ -19,6 +21,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The web UI moves from GitHub Pages at doc.jspassgen.com to Cloudflare
+  Workers static assets at docs.jspassgen.com (`wrangler.jsonc`,
+  `.github/workflows/docs.yml`): main deploys production, a pushed
+  `feat/**` branch the workers.dev preview. A missing path returns a
+  `noindex` 404 page with status 404, and `_headers` sets the
+  Content-Security-Policy, HSTS and the other security headers.
+  doc.jspassgen.com redirects to the same path on the new host.
+- The page's canonical, Open Graph and structured-data URLs name
+  docs.jspassgen.com instead of the missing jspassgen.com/demo/, and
+  the Open Graph and Twitter image tags name one 1200x630 card on
+  cloudcdn.pro instead of missing files on jspassgen.com. The
+  `<noscript>` rule moves to `styles/noscript.css`, so the page has no
+  inline style.
+- The README logo loads from cloudcdn.pro instead of
+  raw.githubusercontent.com.
 - Development dependencies: `@babel/cli` and `@babel/preset-env` move
   to 8.1.4, dropping four polyfill packages preset-env no longer uses,
   and `fast-check` to 4.11.0.
