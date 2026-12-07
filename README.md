@@ -239,7 +239,8 @@ The package installs the `jspassgen` command; `password-generator` is an
 older alias for the same entry point, kept so existing scripts still run. `packages/core` imports
 nothing from Node.js or the browser; `npm run verify:core` and CI enforce
 it. The web UI lives in [`src/ui/web/`](src/ui/web/) and is deployed from
-`main` to [doc.jspassgen.com](https://doc.jspassgen.com/).
+`main` to [docs.jspassgen.com](https://docs.jspassgen.com/) on Cloudflare
+Workers ([`wrangler.jsonc`](wrangler.jsonc)).
 
 ---
 

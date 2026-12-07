@@ -21,6 +21,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The web UI moves from GitHub Pages at doc.jspassgen.com to Cloudflare
+  Workers static assets at docs.jspassgen.com (`wrangler.jsonc`,
+  `.github/workflows/docs.yml`): main deploys production, a pushed
+  `feat/**` branch the workers.dev preview. A missing path returns a
+  `noindex` 404 page with status 404, and `_headers` sets the
+  Content-Security-Policy, HSTS and the other security headers.
+  doc.jspassgen.com redirects to the same path on the new host.
+- The page's canonical, Open Graph and structured-data URLs name
+  docs.jspassgen.com instead of the missing jspassgen.com/demo/, and
+  the image tags that pointed at missing files are removed. The
+  `<noscript>` rule moves to `styles/noscript.css`, so the page has no
+  inline style.
 - Development dependencies: `@babel/cli` and `@babel/preset-env` move
   to 8.1.4, dropping four polyfill packages preset-env no longer uses,
   and `fast-check` to 4.11.0.
