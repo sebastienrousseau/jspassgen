@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cloudcdn.pro instead of missing files on jspassgen.com. The
   `<noscript>` rule moves to `styles/noscript.css`, so the page has no
   inline style.
+- The README logo loads from cloudcdn.pro instead of
+  raw.githubusercontent.com.
 - Development dependencies: `@babel/cli` and `@babel/preset-env` move
   to 8.1.4, dropping four polyfill packages preset-env no longer uses,
   and `fast-check` to 4.11.0.
