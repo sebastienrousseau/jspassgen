@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- npm override raises `minimatch` to ^11.0.10, moving the lockfile
+  off 11.0.9 (GHSA-3924-r96c-gp9w).
 - npm overrides raise `glob` to ^14.0.6 and `minimatch` to ^11.0.9 and
   add `cross-spawn` ^7.1.2, moving `package-lock.json` off glob 14.0.3
   (GHSA-qxr8-q827-836c), minimatch 11.0.3 (GHSA-cf2h-pxjq-68xw) and
