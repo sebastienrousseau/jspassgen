@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   doc.jspassgen.com redirects to the same path on the new host.
 - The page's canonical, Open Graph and structured-data URLs name
   docs.jspassgen.com instead of the missing jspassgen.com/demo/, and
-  the image tags that pointed at missing files are removed. The
+  the Open Graph and Twitter image tags name one 1200x630 card on
+  cloudcdn.pro instead of missing files on jspassgen.com. The
   `<noscript>` rule moves to `styles/noscript.css`, so the page has no
   inline style.
 - Development dependencies: `@babel/cli` and `@babel/preset-env` move
