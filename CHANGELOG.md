@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   original material, not under the project's licence.
 - `mise.toml` pins Node.js 22, the `engines` floor and the version CI
   lints, builds and packs releases with.
+- A terminal demo under the README badges: `.github/demo.gif`, rendered
+  by `make demo` (vhs) from `.github/demo.tape`. It runs the CLI from the
+  checkout: the `quick` preset, a six-word diceware passphrase and three
+  `secure` passwords as CSV, each freshly generated and used nowhere.
 
 ### Security
 

@@ -20,6 +20,10 @@
   <a href="#requirements"><img src="https://img.shields.io/badge/Node.js-22%2B-93450a.svg?style=for-the-badge&logo=node.js" alt="Node.js 22 or newer" height="28" /></a>
 </p>
 
+<p align="center">
+  <img src="https://cloudcdn.pro/jspassgen/v1/images/demo.gif" alt="The jspassgen CLI from a checkout: the quick preset prints four 14-character chunks rated maximum at 336 bits, a six-word diceware passphrase rated medium at 78 bits, then three secure passwords as CSV with their strength and entropy" width="100%" />
+</p>
+
 ---
 
 ## Contents
@@ -330,6 +334,7 @@ npm run format:check   # Prettier
 npm run lint:markdown  # remark
 npm run verify:core    # packages/core has no platform imports
 npm run build          # formats, lints and packs dist/
+make demo              # renders .github/demo.gif with vhs
 ```
 
 The Quality Gates workflow runs lint and formatting, the test suite on

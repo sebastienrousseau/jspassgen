@@ -79,6 +79,11 @@ run-memorable:
 	@echo "Running jspassgen with the memorable type..."
 	node . -t memorable -i 4 -s -
 
+# @HELP Render .github/demo.gif from .github/demo.tape with vhs.
+demo:
+	@command -v vhs >/dev/null 2>&1 || { echo "demo: vhs not found (https://github.com/charmbracelet/vhs)"; exit 1; }
+	vhs .github/demo.tape
+
 
 #
 # Clean up tasks
@@ -136,4 +141,4 @@ help:
 	@ echo ''
 
 
-.PHONY: build clean clean-cov clean-node coverage help install install-deps lint publish run run-base64 run-memorable run-strong test update-deps
+.PHONY: build clean clean-cov clean-node coverage demo help install install-deps lint publish run run-base64 run-memorable run-strong test update-deps
