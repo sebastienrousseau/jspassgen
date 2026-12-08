@@ -57,7 +57,7 @@ const passwordService = createService(
  * Message handler for the worker.
  * Processes generation requests from the main thread.
  */
-self.onmessage = async function (event) {
+self.onmessage = async (event) => {
   if (!isTrustedOrigin(event.origin, self.location?.origin)) {
     return;
   }

@@ -340,7 +340,7 @@ function calculateCrackTime(entropy) {
     offlineFast: 100000000000, // Offline attack with fast hashing (100 billion)
   };
 
-  const totalGuesses = Math.pow(2, entropy - 1); // Average case
+  const totalGuesses = 2 ** (entropy - 1); // Average case
 
   const estimates = {};
   for (const [scenario, rate] of Object.entries(guessesPerSecond)) {
@@ -495,7 +495,7 @@ export function analyzePasswordStrength(password) {
   const composition = analyzeComposition(password);
 
   // Calculate base score from entropy
-  let baseScore = Math.min(4, Math.floor(composition.entropy / 20));
+  const baseScore = Math.min(4, Math.floor(composition.entropy / 20));
 
   // Reduce score based on weaknesses
   let finalScore = baseScore;

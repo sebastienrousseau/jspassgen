@@ -134,7 +134,7 @@ export class PasswordWorkerPool {
     if (data.type === "progress") {
       // Forward progress events
       const task = this.activeTasks.get(data.id);
-      if (task && task.onProgress) {
+      if (task?.onProgress) {
         task.onProgress(data);
       }
       return;

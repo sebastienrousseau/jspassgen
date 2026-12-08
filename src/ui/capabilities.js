@@ -129,7 +129,7 @@ export const detectTheme = () => {
   if (colorFgBg) {
     const parts = colorFgBg.split(";");
     const bg = parseInt(parts[parts.length - 1], 10);
-    if (!isNaN(bg)) {
+    if (!Number.isNaN(bg)) {
       // Background colors 0-6 and 8 are typically dark
       // Background colors 7 and 15 are typically light
       if (bg === 7 || bg === 15 || (bg >= 9 && bg <= 14)) {

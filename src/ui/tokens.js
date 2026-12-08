@@ -218,7 +218,6 @@ export const getTheme = (mode = "dark") => {
       return lightTheme;
     case "high-contrast":
       return highContrastTheme;
-    case "dark":
     default:
       return darkTheme;
   }

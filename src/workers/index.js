@@ -143,7 +143,7 @@ export const BulkPatterns = {
   mixed(count, distribution = { strong: 0.5, memorable: 0.3, base64: 0.2 }) {
     const configs = [];
     const types = Object.entries(distribution);
-    let totalWeight = Object.values(distribution).reduce(
+    const totalWeight = Object.values(distribution).reduce(
       (sum, w) => sum + w,
       0,
     );

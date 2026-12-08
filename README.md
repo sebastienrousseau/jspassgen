@@ -15,6 +15,7 @@
   <a href="https://www.npmjs.com/package/@sebastienrousseau/jspassgen"><img src="https://img.shields.io/npm/v/@sebastienrousseau/jspassgen?style=for-the-badge&color=fc8d62&logo=npm" alt="Registry" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/jspassgen/blob/main/docs/API.md"><img src="https://img.shields.io/badge/docs-API-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/jspassgen"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/jspassgen?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/17738"><img src="https://img.shields.io/cii/level/17738?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Node.js-22%2B-93450a.svg?style=for-the-badge&logo=node.js" alt="Node.js 22 or newer" height="28" /></a>
 </p>
@@ -369,6 +370,9 @@ runs `npm audit` and a Codacy scan.
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Security policy](SECURITY.md)
+- [Assurance case](docs/ASSURANCE_CASE.md)
+- [Governance](GOVERNANCE.md)
+- [Roadmap](ROADMAP.md)
 - [Conformance kit](conformance/README.md)
 - [Ecosystem lockstep (ADR 0001)](docs/adr/0001-ecosystem-lockstep.md)
 - [Ecosystem manifest](docs/ecosystem.json)

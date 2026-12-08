@@ -144,7 +144,7 @@ export class PasswordBuilder {
    * @returns {PasswordBuilder} Builder instance for chaining
    */
   include(chars) {
-    this.allowedChars += this.allowedChars ? "," + chars : chars;
+    this.allowedChars += this.allowedChars ? `,${chars}` : chars;
     this.config.type = PASSWORD_TYPES.CUSTOM;
     return this;
   }
@@ -199,7 +199,7 @@ export class PasswordBuilder {
    * @returns {Object} Configuration object
    */
   build() {
-    let finalConfig = { ...this.config };
+    const finalConfig = { ...this.config };
 
     // If using custom type and have character set constraints, build custom charset
     if (

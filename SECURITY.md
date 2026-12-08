@@ -20,7 +20,7 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 1. **DO NOT** open a public GitHub issue for security vulnerabilities
 2. Report it privately through GitHub:
    [Report a vulnerability](https://github.com/sebastienrousseau/jspassgen/security/advisories/new),
-   or email hello@jspassgen.com
+   or email sebastienrousseau@users.noreply.github.com
 3. Include:
    - Description of the vulnerability
    - Steps to reproduce
@@ -140,10 +140,52 @@ This architecture ensures:
 - Portability across platforms
 - Auditability of security-critical code
 
+## Verifying a Release
+
+Every release is a signed tag. CI builds it, publishes the tarball to npm
+with provenance, and attaches the same tarball to the GitHub release with
+a Sigstore attestation (`jspassgen-<version>.intoto.jsonl`) and
+`SHA256SUMS`. Replace `0.0.25` with the version you are checking.
+
+1. Check the checksum and the build provenance of the release tarball:
+
+    ```sh
+    gh release download v0.0.25 -R sebastienrousseau/jspassgen -p '*.tgz' -p SHA256SUMS
+    sha256sum -c SHA256SUMS
+    gh attestation verify sebastienrousseau-jspassgen-0.0.25.tgz --repo sebastienrousseau/jspassgen
+    ```
+
+2. Check the registry signatures and provenance of an installed package:
+
+    ```sh
+    npm audit signatures
+    ```
+
+3. Check the tag signature against the maintainer's SSH signing keys on
+   GitHub:
+
+    ```sh
+    gh api users/sebastienrousseau/ssh_signing_keys --jq '.[].key' \
+      | sed 's/^/sebastienrousseau@users.noreply.github.com /' > allowed_signers
+    git -c gpg.ssh.allowedSignersFile=allowed_signers tag -v v0.0.25
+    ```
+
+4. Rebuild it: the build is reproducible, so a checkout of the tag
+   produces the released tarball bit for bit.
+
+    ```sh
+    git checkout v0.0.25
+    npm ci
+    npm run build
+    sha256sum sebastienrousseau-jspassgen-0.0.25.tgz
+    ```
+
 ## Audit History
 
-No third-party security audit has been performed. Vulnerabilities found
-so far are published as
+No third-party security audit has been performed. The maintainer's own
+review is the [assurance case](docs/ASSURANCE_CASE.md), which sets out the
+security requirements, threat model, trust boundaries and the weaknesses
+countered. Vulnerabilities found so far are published as
 [GitHub security advisories](https://github.com/sebastienrousseau/jspassgen/security/advisories).
 
 ## Known Limitations

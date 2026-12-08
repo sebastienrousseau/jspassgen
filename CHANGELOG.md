@@ -7,6 +7,63 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- README badge for the OpenSSF Best Practices entry (project 17738).
+- `GOVERNANCE.md` (decision making, roles, how changes are accepted,
+  continuity), `ROADMAP.md` (what the project will and will not do
+  through 2027) and `docs/ASSURANCE_CASE.md` (security requirements,
+  threat model, trust boundaries, design principles and the CWEs
+  countered), linked from the README.
+- `SECURITY.md` "Verifying a Release": checksums, `gh attestation
+  verify`, `npm audit signatures`, the tag signature against the
+  maintainer's GitHub signing keys, and a bit-for-bit rebuild from the
+  tag (checked for 0.0.25).
+
+### Security
+
+- `--format json|yaml|csv` reported entropy from the characters in each
+  result instead of from how it was generated, as the default output
+  does. Six diceware words showed about 269 bits instead of 78 and were
+  rated `maximum` instead of `medium`; four memorable words showed
+  about 164 bits instead of 52; strong passwords of one configuration
+  showed different figures. `preparePasswordData` now uses the core
+  `normalizeEntropy`, and falls back to the character estimate only
+  when the type gives no figure.
+
+### Fixed
+
+- Codacy results now reach GitHub code scanning. The CLI writes one
+  SARIF run per tool and upload-sarif rejects several runs under one
+  category, so every upload had failed behind `continue-on-error`.
+  The runs are merged into one before upload and failures fail the job.
+- stylelint runs on the web UI: `.stylelintrc.json` named uninstalled
+  plugins and rules stylelint 16 removed, so the CSS was never linted.
+
+### Changed
+
+- `docs/SECURITY.md` describes what the code does: it drops the
+  Argon2id integration, salts, memory-hard functions and NIST SP 800-132
+  compliance it claimed, none of which exist, and gives the entropy of
+  each type as measured with the CLI.
+- CONTRIBUTING asks for signed-off commits (Developer Certificate of
+  Origin).
+- The Biome and Oxlint findings Codacy reported are fixed: `node:`
+  imports, optional chaining, template literals, `**`, `Number.isNaN`,
+  unused bindings. `CommandLearningPresenter` is a plain object.
+- The Codacy ESLint findings are fixed: the abstract port methods and
+  `ValidationViewModel.fromValidationResult` drop unused parameters,
+  `usePasswordGenerator` creates its controller with lazy `useState`,
+  and `package.json` declares a `browserslist` without Opera Mini,
+  which lacks Web Crypto and Workers.
+
+### Removed
+
+- `ConfigurationService`, which nothing imported and the package
+  exports did not reach, with its test.
+
 ## [0.0.25] - 2026-12-07
 
 ### Security

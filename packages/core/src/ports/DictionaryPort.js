@@ -37,7 +37,7 @@ export class DictionaryPort {
    * @returns {Promise<string>} A randomly selected word.
    * @abstract
    */
-  async selectRandomWord(_randomIntFn) {
+  async selectRandomWord() {
     throw new Error("DictionaryPort.selectRandomWord() must be implemented");
   }
 }

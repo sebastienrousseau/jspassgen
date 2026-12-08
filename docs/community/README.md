@@ -199,7 +199,7 @@ Contributors receive recognition in:
 |---------|---------|
 | [GitHub Issues](https://github.com/sebastienrousseau/jspassgen/issues) | Bug reports |
 | [GitHub Discussions](https://github.com/sebastienrousseau/jspassgen/discussions) | Questions and ideas |
-| Email: hello@jspassgen.com | Direct contact |
+| Email: sebastienrousseau@users.noreply.github.com | Direct contact |
 
 ---
 

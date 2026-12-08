@@ -80,7 +80,7 @@ export class WebLocalStorage {
     try {
       const seen = new WeakSet();
       let hasCircular = false;
-      const result = JSON.stringify(data, (key, value) => {
+      const result = JSON.stringify(data, (_key, value) => {
         // Handle non-object values directly
         if (typeof value !== "object" || value === null) {
           return value;
@@ -248,12 +248,14 @@ export class WebLocalStorage {
         const keysToRemove = [];
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          if (key && key.startsWith(this.config.prefix)) {
+          if (key?.startsWith(this.config.prefix)) {
             keysToRemove.push(key);
           }
         }
 
-        keysToRemove.forEach((key) => localStorage.removeItem(key));
+        for (const key of keysToRemove) {
+          localStorage.removeItem(key);
+        }
       } else {
         // Clear fallback storage items with our prefix
         for (const key of this.fallbackStorage.keys()) {
@@ -281,7 +283,7 @@ export class WebLocalStorage {
       if (this.available) {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          if (key && key.startsWith(this.config.prefix)) {
+          if (key?.startsWith(this.config.prefix)) {
             keys.push(key.substring(this.config.prefix.length));
           }
         }
@@ -320,7 +322,7 @@ export class WebLocalStorage {
 
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i);
-        if (key && key.startsWith(this.config.prefix)) {
+        if (key?.startsWith(this.config.prefix)) {
           const value = localStorage.getItem(key);
           usedSize += key.length + (value ? value.length : 0);
           itemCount++;

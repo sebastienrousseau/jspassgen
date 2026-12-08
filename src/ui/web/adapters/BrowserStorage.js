@@ -151,7 +151,7 @@ export class BrowserStorage extends StoragePort {
     const keysToRemove = [];
     for (let i = 0; i < this.storage.length; i++) {
       const key = this.storage.key(i);
-      if (key && key.startsWith(this.prefix)) {
+      if (key?.startsWith(this.prefix)) {
         keysToRemove.push(key);
       }
     }

@@ -82,6 +82,8 @@ npm run build
 - [ ] Build succeeds (`npm run build`)
 - [ ] Documentation updated (if applicable)
 - [ ] CHANGELOG updated (if applicable)
+- [ ] Every commit is signed off (`git commit -s`), certifying the
+  [Developer Certificate of Origin](https://developercertificate.org/)
 
 ### PR Requirements
 1. **Clear title**: Describe what the PR does
@@ -138,7 +140,7 @@ Contributors are recognized in:
 
 - 💬 [GitHub Discussions](https://github.com/sebastienrousseau/jspassgen/discussions) for questions
 - 🐛 [GitHub Issues](https://github.com/sebastienrousseau/jspassgen/issues) for bugs
-- 📧 Contact: hello@jspassgen.com
+- 📧 Contact: sebastienrousseau@users.noreply.github.com
 
 Thank you for contributing to making JavaScript Password Generator better!
 

@@ -164,7 +164,7 @@ export const calculateCustomPasswordEntropy = (config) => {
     const customCharset = createCustomCharset(allowedChars, forbiddenChars);
     const bitsPerChar = customCharset.bitsPerCharacter;
     return length * iteration * bitsPerChar;
-  } catch (error) {
+  } catch {
     // Return 0 if character set cannot be created
     return 0;
   }
@@ -191,7 +191,7 @@ export const calculateTemplatePasswordEntropy = (config) => {
       templateValidation.metadata.instructions,
     );
     return entropyPerIteration * iteration;
-  } catch (error) {
+  } catch {
     // Return 0 if template cannot be parsed
     return 0;
   }

@@ -108,7 +108,7 @@ export const calculateTemplatePasswordEntropy = (config) => {
       templateValidation.metadata.instructions,
     );
     return entropyPerIteration * iteration;
-  } catch (error) {
+  } catch {
     // Return 0 if template cannot be parsed
     return 0;
   }

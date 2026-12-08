@@ -1,227 +1,76 @@
 # Security Documentation
 
-## Quantum-Resistant Password Generation
+How strong jspassgen's passwords are, how it counts that strength, and
+how to use them safely. For reporting a vulnerability, see the
+[security policy](../SECURITY.md); for why the design meets its security
+requirements, see the [assurance case](ASSURANCE_CASE.md).
 
-### Overview
+## Where the randomness comes from
 
-Password Generator implements quantum-resistant password generation following NIST Post-Quantum Cryptography guidelines and NIST SP 800-132 recommendations for key derivation.
+Every character and word is chosen with the platform CSPRNG:
 
-### Quantum-Resistant Features
+- Node.js: `crypto.randomInt`, which is free of modulo bias.
+- Browsers and Web Workers: `crypto.getRandomValues`, with rejection
+  sampling so every choice is uniform.
 
-#### Enhanced Character Sets
-- **94 printable ASCII characters** including symbols
-- **Cryptographically secure random number generation**
-- **Expanded entropy space** for quantum attack resistance
+`Math.random` is never used. jspassgen implements no cryptographic
+primitive of its own and derives no keys.
 
-#### Entropy Requirements
-- **Minimum 256-bit entropy** for quantum resistance
-- **Configurable entropy levels** up to 512-bit
-- **Real-time entropy calculation** and validation
+## How entropy is counted
 
-#### NIST SP 800-132 Compliance
+The entropy jspassgen reports is the entropy of the generation process:
+the number of equally likely outcomes, in bits. It depends on the type,
+the length and the number of chunks or words, never on which characters
+happen to appear in one result.
 
-**Key Derivation Function: Argon2id**
+| Type                | Alphabet                     | Bits per unit         |
+| :------------------ | :--------------------------- | :-------------------- |
+| `strong`, `base64`  | 64-character base64 alphabet | 6 per character       |
+| `quantum-resistant` | 64-character base64 alphabet | 6 per character       |
+| `memorable`         | EFF large word list          | about 12.9 per word   |
+| `diceware`          | EFF large word list          | about 12.9 per word   |
 
-NIST SP 800-132 recommends Argon2id as a memory-hard function that resists side-channel attacks.
+Measured with the CLI (`--format json`) for 0.0.26:
 
-**Parameter Guidelines:**
-```
-Algorithm: Argon2id
-Minimum Memory: 64 MB (65536 KB)
-Recommended Memory: 128 MB (131072 KB)
-Enterprise Memory: 256 MB (262144 KB)
+| Settings                                | Entropy  | Label     |
+| :-------------------------------------- | :------- | :-------- |
+| `strong`, 16 characters, 1 chunk        | 96 bits  | strong    |
+| `strong`, 16 characters, 3 chunks       | 288 bits | maximum   |
+| `strong`, 32 characters, 1 chunk        | 192 bits | maximum   |
+| `quantum-resistant`, 43 characters      | 258 bits | maximum   |
+| `memorable`, 4 words                    | 52 bits  | medium    |
+| `diceware`, 6 words                     | 78 bits  | medium    |
+| `pronounceable`, 12 characters, 3 chunks | 40 bits  | weak      |
 
-Minimum Time Cost: 3 iterations
-Recommended Time Cost: 5 iterations
-Enterprise Time Cost: 10 iterations
+Labels: below 50 bits `weak`, from 50 `medium`, from 80 `strong`, from
+128 `maximum`.
 
-Parallelism: 4-16 threads (match CPU cores)
-Salt Length: 128-bit (16 bytes) minimum
-Output Length: 256-bit for quantum resistance
-```
+## The quantum preset
 
-### Security Benchmarks
+`-p quantum` generates one 43-character `quantum-resistant` password,
+258 bits. Grover's algorithm at most halves the bits of a brute-force
+search, which leaves about 129 bits. Below 43 characters the CLI warns
+that the password falls short of 256 bits.
 
-#### Entropy Analysis
+jspassgen does not implement post-quantum cryptography: the name refers
+only to the size of the search space.
 
-| Password Type | Bits per Character | 32-char Entropy | 64-char Entropy |
-|---------------|-------------------|-----------------|-----------------|
-| Strong | 6.6 bits | 211 bits | 422 bits |
-| Base64 | 6.0 bits | 192 bits | 384 bits |
-| Quantum-Resistant | 6.55 bits | 210 bits | 419 bits |
+## Using the passwords safely
 
-#### Attack Resistance
+- Choose at least 80 bits for an account password and 128 bits for a
+  secret that can be attacked offline.
+- Store passwords in a password manager. A service that stores them
+  should hash them with a password hashing function such as Argon2id,
+  scrypt or bcrypt; jspassgen does not do this.
+- Prefer `--clipboard`, which clears the clipboard after 45 seconds, to
+  copying from the terminal, and avoid putting passwords on a shell
+  command line, where they can land in shell history.
 
-**Classical Computer Attacks:**
-- Brute force: ~2^256 operations (practically impossible)
-- Dictionary attacks: Not applicable (random generation)
-- Pattern analysis: Cryptographic randomness prevents pattern detection
+## What jspassgen does not do
 
-**Quantum Computer Attacks:**
-- Grover's algorithm: Effective strength reduced to 128-bit
-- Still computationally infeasible with current technology
-- Future-proofed against quantum advances
-
-### Implementation Details
-
-#### Random Number Generation
-
-**Node.js Implementation:**
-```javascript
-import { randomBytes, randomInt } from 'crypto';
-
-// Cryptographically secure random bytes
-const bytes = randomBytes(32); // 256-bit
-
-// Cryptographically secure random integers
-const randomIndex = randomInt(0, characterSet.length);
-```
-
-**Browser Implementation:**
-```javascript
-// Web Crypto API (cryptographically secure)
-const bytes = new Uint8Array(32);
-crypto.getRandomValues(bytes);
-```
-
-#### Argon2id Integration
-
-**Configuration Example:**
-```javascript
-const kdfConfig = {
-  algorithm: 'argon2id',
-  memory: 131072,      // 128 MB
-  time: 5,             // 5 iterations
-  parallelism: 8,      // 8 threads
-  saltLength: 16,      // 128-bit salt
-  keyLength: 32        // 256-bit output
-};
-```
-
-### Security Recommendations
-
-#### Password Storage
-1. **Never store passwords in plain text**
-2. **Use Argon2id for password hashing**
-3. **Apply additional encryption at rest**
-4. **Implement proper access controls**
-
-#### Password Transmission
-1. **Always use HTTPS/TLS 1.3+**
-2. **Implement certificate pinning**
-3. **Use perfect forward secrecy**
-4. **Avoid logging password values**
-
-#### Password Usage
-1. **Use unique passwords per service**
-2. **Implement password rotation policies**
-3. **Monitor for breach exposure**
-4. **Use multi-factor authentication**
-
-### Compliance and Standards
-
-#### NIST References
-
-**NIST SP 800-132**: Recommendation for Password-Based Key Derivation
-- URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf
-- Key guidance on Argon2id parameters
-
-**NIST Post-Quantum Cryptography**:
-- URL: https://csrc.nist.gov/projects/post-quantum-cryptography
-- Defines quantum-resistant algorithm standards
-
-**NIST SP 800-63B**: Digital Identity Guidelines
-- URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf
-- Specifies password complexity and entropy requirements
-
-#### RFC References
-
-**RFC 9106**: The Argon2 Memory-Hard Function
-- URL: https://tools.ietf.org/rfc/rfc9106.txt
-- Official Argon2 specification
-
-**RFC 4086**: Randomness Requirements for Security
-- URL: https://tools.ietf.org/rfc/rfc4086.txt
-- Guidelines for cryptographic randomness
-
-### Audit and Compliance
-
-#### Security Audit Features
-```bash
-# Generate password with full security audit
-npx @sebastienrousseau/jspassgen \
-  -t quantum-resistant \
-  -l 32 \
-  -i 4 \
-  --audit
-
-# Output includes:
-# - Entropy calculation
-# - Algorithm details
-# - NIST compliance status
-# - Security recommendations
-```
-
-#### Compliance Reporting
-- **Entropy bits**: Calculates in real time
-- **Algorithm transparency**: Discloses full algorithm details
-- **Parameter validation**: Validates against NIST guidelines
-- **Security level assessment**: Provides risk-based recommendations
-
-### Performance Considerations
-
-#### Quantum-Resistant vs Standard
-
-| Metric | Standard | Quantum-Resistant | Impact |
-|--------|----------|-------------------|---------|
-| Generation Time | ~1ms | ~5-10ms | 5-10x slower |
-| Memory Usage | ~1MB | ~64-256MB | 64-256x higher |
-| CPU Usage | Low | Moderate-High | KDF computation |
-| Entropy | 128-bit | 256-bit | 2x security margin |
-
-#### Optimization Strategies
-1. **Cache KDF parameters** for repeated operations
-2. **Use worker threads** for KDF computation
-3. **Implement progressive enhancement** (fallback to standard)
-4. **Optimize for target platform** (adjust parallelism)
-
-### Integration Guidelines
-
-#### Development Environment
-```javascript
-// Development: Faster parameters
-const devConfig = {
-  memory: 32768,    // 32 MB
-  time: 1,          // 1 iteration
-  parallelism: 2    // 2 threads
-};
-```
-
-#### Production Environment
-```javascript
-// Production: Secure parameters
-const prodConfig = {
-  memory: 131072,   // 128 MB
-  time: 5,          // 5 iterations
-  parallelism: 8    // 8 threads
-};
-```
-
-### Threat Model
-
-#### Protected Against
-- **Brute force attacks** (classical and quantum)
-- **Dictionary attacks** (pure randomness)
-- **Rainbow table attacks** (unique salts)
-- **Side-channel attacks** (memory-hard functions)
-- **Parallel attacks** (time/memory trade-offs)
-
-#### Attack Vectors Requiring Additional Protection
-- **Shoulder surfing** (use secure password managers)
-- **Keyloggers** (trusted input devices)
-- **Social engineering** (user education)
-- **Physical access** (device encryption)
-
----
-
-**Designed by Sebastien Rousseau — Engineered with Euxis**
+- It does not store, log or transmit the passwords it generates.
+- It makes no network requests to generate a password.
+- It does not hash, encrypt or derive keys from passwords, except that
+  `--clipboard` hands a salted scrypt fingerprint, never the password,
+  to the process that later clears the clipboard, so it can recognise
+  the copied text.

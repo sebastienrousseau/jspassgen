@@ -45,7 +45,7 @@ export class StateToCoreMapper {
     // Length: optional, parse to integer
     if (formState.length !== "" && formState.length !== undefined) {
       const parsed = parseInt(formState.length, 10);
-      if (!isNaN(parsed)) {
+      if (!Number.isNaN(parsed)) {
         config.length = parsed;
       }
     }
@@ -53,7 +53,7 @@ export class StateToCoreMapper {
     // Iteration: optional, parse to integer
     if (formState.iteration !== "" && formState.iteration !== undefined) {
       const parsed = parseInt(formState.iteration, 10);
-      if (!isNaN(parsed)) {
+      if (!Number.isNaN(parsed)) {
         config.iteration = parsed;
       }
     }

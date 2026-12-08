@@ -23,7 +23,7 @@ export class RandomGeneratorPort {
    * @throws {Error} If random generation fails.
    * @abstract
    */
-  async generateRandomBytes(_byteLength) {
+  async generateRandomBytes() {
     throw new Error(
       "RandomGeneratorPort.generateRandomBytes() must be implemented",
     );
@@ -38,7 +38,7 @@ export class RandomGeneratorPort {
    * @throws {Error} If random generation fails.
    * @abstract
    */
-  async generateRandomInt(_max) {
+  async generateRandomInt() {
     throw new Error(
       "RandomGeneratorPort.generateRandomInt() must be implemented",
     );
@@ -53,7 +53,7 @@ export class RandomGeneratorPort {
    * @throws {Error} If random generation fails.
    * @abstract
    */
-  async generateRandomBase64(_byteLength) {
+  async generateRandomBase64() {
     throw new Error(
       "RandomGeneratorPort.generateRandomBase64() must be implemented",
     );
@@ -70,7 +70,7 @@ export class RandomGeneratorPort {
    * @throws {Error} If random generation fails.
    * @abstract
    */
-  async generateRandomString(_length, _charset) {
+  async generateRandomString() {
     throw new Error(
       "RandomGeneratorPort.generateRandomString() must be implemented",
     );

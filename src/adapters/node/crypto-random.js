@@ -10,7 +10,7 @@
  * @module NodeCryptoRandom
  */
 
-import { randomBytes, randomInt } from "crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { RandomGeneratorPort } from "../../../packages/core/src/ports/index.js";
 
 /**
@@ -118,7 +118,7 @@ export class NodeCryptoRandom extends RandomGeneratorPort {
   async validateRandomnessQuality() {
     // Basic chi-squared test for uniformity
     const sampleSize = 10000;
-    const buckets = new Array(256).fill(0);
+    const buckets = Array.from({ length: 256 }, () => 0);
 
     const bytes = await this.generateRandomBytes(sampleSize);
     for (const byte of bytes) {
@@ -128,7 +128,7 @@ export class NodeCryptoRandom extends RandomGeneratorPort {
     const expected = sampleSize / 256;
     let chiSquared = 0;
     for (const count of buckets) {
-      chiSquared += Math.pow(count - expected, 2) / expected;
+      chiSquared += (count - expected) ** 2 / expected;
     }
 
     // Chi-squared critical value for 255 degrees of freedom at 0.01 significance

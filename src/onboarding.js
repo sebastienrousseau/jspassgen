@@ -8,8 +8,8 @@
  * - Added branding
  */
 
-import readline, { emitKeypressEvents } from "readline";
-import { createRequire } from "module";
+import readline, { emitKeypressEvents } from "node:readline";
+import { createRequire } from "node:module";
 import { getPresetConfig } from "./config.js";
 import { CommandLearningPresenter } from "./presenters/CommandLearningPresenter.js";
 import { colors, gradient, icons } from "./ui/theme.js";
@@ -145,9 +145,9 @@ const promptWithNavigation = (title, options, menuId = null) => {
       // Open command palette with Ctrl+K
       if (isCommandPaletteKey(key)) {
         commandPalette.open({
-          onSelect: (cmd, result) => {
+          onSelect: (_cmd, result) => {
             // Handle command palette result
-            if (result && result.quit) {
+            if (result?.quit) {
               cleanup();
               console.clear();
               console.log("");

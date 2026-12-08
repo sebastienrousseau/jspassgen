@@ -9,7 +9,7 @@
  * @module NodeSystemClock
  */
 
-import { performance } from "perf_hooks";
+import { performance } from "node:perf_hooks";
 import { ClockPort } from "../../../packages/core/src/ports/index.js";
 
 /**

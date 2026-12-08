@@ -162,7 +162,9 @@ export const displayPasswordOutput = (
         }
       }
     }
-  } catch {}
+  } catch {
+    // Entropy stays undefined, so the fallback below rates the password.
+  }
 
   // Fallback to post-hoc character pool strength analyzer if uncalculated
   if (entropy === undefined) {
@@ -238,7 +240,7 @@ export const displaySecurityAuditReport = (auditReport, config = {}) => {
       );
       console.log(
         `  ${colors.muted(icons.pointer)} entropy        ${colors.text(
-          (auditReport.password.entropy || "N/A") + " bits",
+          `${auditReport.password.entropy || "N/A"} bits`,
         )}`,
       );
 

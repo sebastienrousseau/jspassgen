@@ -378,10 +378,11 @@ export class CommandPalette {
     const searchIcon = colors.primary(icons.sparkle);
     const queryDisplay = this.query || colors.dim("Type to search...");
     const cursor = colors.primary("_");
+    const searchLine = `  ${borderColor(box.vertical)} ${searchIcon} ${queryDisplay}${
+      this.query ? cursor : ""
+    } `;
     lines.push(
-      `  ${borderColor(box.vertical)} ${searchIcon} ${queryDisplay}${
-        this.query ? cursor : ""
-      } `.padEnd(innerWidth + 3) + `${borderColor(box.vertical)}`,
+      `${searchLine.padEnd(innerWidth + 3)}${borderColor(box.vertical)}`,
     );
 
     // Divider
