@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Machine-readable licensing, per the REUSE specification
+# (https://reuse.software/spec/). Source files carry an SPDX header; this
+# file adds the copyright line to every file and covers the files whose
+# format has no room for a header. Check it with `reuse lint`.
+
+version = 1
+SPDX-PackageName = "jspassgen"
+SPDX-PackageSupplier = "Sebastien Rousseau"
+SPDX-PackageDownloadLocation = "https://github.com/sebastienrousseau/jspassgen"
+
+# Everything in this repository: the copyright holder and years (COPYRIGHT,
+# 2022 - 2026), and the licence for files that cannot carry a header (the
+# JSON files, the demo GIF, the lock file).
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2022-2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
+# The EFF Large Wordlist (2016-07-18, https://www.eff.org/dice), and the
+# byte-identical copy the conformance kit vendors. The words are the
+# Electronic Frontier Foundation's; EFF's copyright policy
+# (https://www.eff.org/copyright) releases its original material under
+# CC BY 4.0 unless otherwise noted.
+[[annotations]]
+path = ["src/dictionaries/eff-diceware.json", "conformance/wordlists/eff-diceware.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2016 Electronic Frontier Foundation"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The suite inventory names its licence inside its "$comment" string;
+# JSON has no comment syntax for REUSE to stop at, so the tag is read
+# from here instead of from the file.
+[[annotations]]
+path = ["docs/ecosystem.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022-2026 Sebastien Rousseau"
+SPDX-License-Identifier = "Apache-2.0 OR MIT"
+
+# The Developer Certificate of Origin, reproduced verbatim as its own
+# notice allows.
+[[annotations]]
+path = ["DCO.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2004, 2006 The Linux Foundation and its contributors"
+SPDX-License-Identifier = "LicenseRef-DCO-verbatim"

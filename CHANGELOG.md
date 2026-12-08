@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   response times) and `KEYS.asc` (the maintainer's SSH signing keys in
   allowed-signers format; every tag from v0.0.1 to v0.0.25 verifies
   against them), as ADR 0001 section 5 requires of every member.
+- `REUSE.toml`, `DCO.txt` and `LICENSES/`: every file's copyright and
+  licence is machine-readable, and `reuse lint` passes (REUSE 3.3). The
+  EFF Large Wordlist (`src/dictionaries/eff-diceware.json` and its
+  conformance copy) is recorded as the Electronic Frontier Foundation's
+  under CC BY 4.0, the licence EFF's copyright policy gives its
+  original material, not under the project's licence.
 
 ### Security
 
@@ -65,9 +71,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CONTRIBUTING asks for signed-off commits (Developer Certificate of
   Origin).
 - Every tracked JavaScript, TypeScript, CSS, HTML and shell source file
-  carries a copyright line and `SPDX-License-Identifier: Apache-2.0 OR
-  MIT` in its first lines: 31 files lacked one or both. Comments only;
-  no behaviour changes.
+  carries a copyright line and an SPDX licence identifier in its first
+  lines: 31 files lacked one or both. Comments only; no behaviour
+  changes.
 - The Biome and Oxlint findings Codacy reported are fixed: `node:`
   imports, optional chaining, template literals, `**`, `Number.isNaN`,
   unused bindings. `CommandLearningPresenter` is a plain object.
