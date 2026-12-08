@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- README badge for the OpenSSF Best Practices entry (project 17738).
+
 ### Fixed
 
 - Codacy results now reach GitHub code scanning. The CLI writes one
