@@ -1208,16 +1208,16 @@ kbd {
 
   .card {
     box-shadow: none;
-    border: 1px solid #000;
+    border: 1px solid #000000;
   }
 
   .password-display__value {
     font-size: 14pt;
-    color: #000 !important;
+    color: #000000 !important;
   }
 
   .strength {
-    color: #000 !important;
+    color: #000000 !important;
   }
 
   .footer {
