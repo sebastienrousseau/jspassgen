@@ -66,7 +66,7 @@ export class WebUIController {
     const validation = this.service.validateConfig(config);
 
     // Step 3: Transform to view model
-    return ValidationViewModel.fromValidationResult(validation, formState);
+    return ValidationViewModel.fromValidationResult(validation);
   }
 
   /**

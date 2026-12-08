@@ -17,7 +17,7 @@ export class StoragePort {
    * @returns {Promise<string|null>} The contents or null if not found.
    * @abstract
    */
-  async read(_key) {
+  async read() {
     throw new Error("StoragePort.read() must be implemented");
   }
 
@@ -29,7 +29,7 @@ export class StoragePort {
    * @returns {Promise<void>}
    * @abstract
    */
-  async write(_key, _content) {
+  async write() {
     throw new Error("StoragePort.write() must be implemented");
   }
 
@@ -40,7 +40,7 @@ export class StoragePort {
    * @returns {Promise<boolean>} True if the key exists.
    * @abstract
    */
-  async exists(_key) {
+  async exists() {
     throw new Error("StoragePort.exists() must be implemented");
   }
 
@@ -51,7 +51,7 @@ export class StoragePort {
    * @returns {Promise<boolean>} True if the key was deleted.
    * @abstract
    */
-  async delete(_key) {
+  async delete() {
     throw new Error("StoragePort.delete() must be implemented");
   }
 }

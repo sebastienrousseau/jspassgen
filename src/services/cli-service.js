@@ -162,7 +162,9 @@ export const displayPasswordOutput = (
         }
       }
     }
-  } catch {}
+  } catch {
+    // Entropy stays undefined, so the fallback below rates the password.
+  }
 
   // Fallback to post-hoc character pool strength analyzer if uncalculated
   if (entropy === undefined) {

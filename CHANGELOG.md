@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Biome and Oxlint findings Codacy reported are fixed: `node:`
   imports, optional chaining, template literals, `**`, `Number.isNaN`,
   unused bindings. `CommandLearningPresenter` is a plain object.
+- The Codacy ESLint findings are fixed: the abstract port methods and
+  `ValidationViewModel.fromValidationResult` drop unused parameters,
+  `usePasswordGenerator` creates its controller with lazy `useState`,
+  and `package.json` declares a `browserslist` without Opera Mini,
+  which lacks Web Crypto and Workers.
 
 ### Removed
 

@@ -291,5 +291,9 @@
       "destination": "./docs/",
       "recurse": true
     }
-  }
+  },
+  "browserslist": [
+    "defaults",
+    "not op_mini all"
+  ]
 }

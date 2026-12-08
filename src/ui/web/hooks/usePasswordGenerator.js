@@ -11,7 +11,7 @@
  * For vanilla JS or other frameworks, use WebUIController directly.
  */
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { createWebUIController } from "../controllers/WebUIController.js";
 import { FormState } from "../state/FormState.js";
 
@@ -50,8 +50,8 @@ import { FormState } from "../state/FormState.js";
  * }
  */
 export function usePasswordGenerator(options = {}) {
-  // Create controller once (memoized)
-  const controller = useMemo(() => createWebUIController(options), []);
+  // Create the controller once (lazy initial state)
+  const [controller] = useState(() => createWebUIController(options));
 
   // State
   const [formState, setFormState] = useState(new FormState());

@@ -17,7 +17,7 @@ export class LoggerPort {
    * @param {Object} [metadata] - Additional context.
    * @abstract
    */
-  debug(_message, _metadata = {}) {
+  debug() {
     throw new Error("LoggerPort.debug() must be implemented");
   }
 
@@ -28,7 +28,7 @@ export class LoggerPort {
    * @param {Object} [metadata] - Additional context.
    * @abstract
    */
-  info(_message, _metadata = {}) {
+  info() {
     throw new Error("LoggerPort.info() must be implemented");
   }
 
@@ -39,7 +39,7 @@ export class LoggerPort {
    * @param {Object} [metadata] - Additional context.
    * @abstract
    */
-  warn(_message, _metadata = {}) {
+  warn() {
     throw new Error("LoggerPort.warn() must be implemented");
   }
 
@@ -50,7 +50,7 @@ export class LoggerPort {
    * @param {Error} [error] - The error object.
    * @abstract
    */
-  error(_message, _error = null) {
+  error() {
     throw new Error("LoggerPort.error() must be implemented");
   }
 }

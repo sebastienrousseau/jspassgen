@@ -231,7 +231,7 @@ describe("Web UI Hooks", () => {
 
     it("should import React hooks", () => {
       expect(content).to.match(
-        /import \{ useState, useCallback, useMemo \} from ["']react["']/,
+        /import \{ useState, useCallback \} from ["']react["']/,
       );
     });
 
@@ -243,9 +243,9 @@ describe("Web UI Hooks", () => {
       expect(content).to.include("import { FormState }");
     });
 
-    it("should use useMemo for controller", () => {
+    it("should create the controller once with lazy state", () => {
       expect(content).to.include(
-        "useMemo(() => createWebUIController(options), [])",
+        "const [controller] = useState(() => createWebUIController(options));",
       );
     });
 

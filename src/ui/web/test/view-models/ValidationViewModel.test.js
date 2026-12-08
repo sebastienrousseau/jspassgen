@@ -175,7 +175,7 @@ describe("ValidationViewModel", () => {
       expect(vm.fieldErrors.length).to.equal("LENGTH is invalid");
     });
 
-    it("should accept optional formState parameter", () => {
+    it("should ignore a legacy second argument", () => {
       const validation = { isValid: true, errors: [] };
       const formState = { type: "strong", length: "16" };
 
