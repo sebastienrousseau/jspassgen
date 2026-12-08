@@ -7,6 +7,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Codacy results now reach GitHub code scanning. The CLI writes one
+  SARIF run per tool and upload-sarif rejects several runs under one
+  category, so every upload had failed behind `continue-on-error`.
+  The runs are merged into one before upload and failures fail the job.
+- stylelint runs on the web UI: `.stylelintrc.json` named uninstalled
+  plugins and rules stylelint 16 removed, so the CSS was never linted.
+
+### Changed
+
+- The Biome and Oxlint findings Codacy reported are fixed: `node:`
+  imports, optional chaining, template literals, `**`, `Number.isNaN`,
+  unused bindings. `CommandLearningPresenter` is a plain object.
+
+### Removed
+
+- `ConfigurationService`, which nothing imported and the package
+  exports did not reach, with its test.
+
 ## [0.0.25] - 2026-12-07
 
 ### Security
