@@ -1,3 +1,6 @@
+// Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Type definitions for @sebastienrousseau/jspassgen (JavaScript Password Generator)
 // Project: https://github.com/sebastienrousseau/jspassgen
 // Definitions by: Claude Sonnet 4 <noreply@anthropic.com>

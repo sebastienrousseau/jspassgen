@@ -1,3 +1,6 @@
+// Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Flat config, replacing .eslintrc.json.
 //
 // ESLint 9 no longer reads eslintrc files. The rules below are a direct

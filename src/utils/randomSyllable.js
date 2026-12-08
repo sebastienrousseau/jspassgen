@@ -1,3 +1,6 @@
+// Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Import necessary modules and functions
 import { randomConsonant } from "./randomConsonant.js";
 import { randomVowel } from "./randomVowel.js";

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # verify-core-isolation.sh
 # Checks that packages/core has zero platform dependencies.

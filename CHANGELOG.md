@@ -59,6 +59,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each type as measured with the CLI.
 - CONTRIBUTING asks for signed-off commits (Developer Certificate of
   Origin).
+- Every tracked JavaScript, TypeScript, CSS, HTML and shell source file
+  carries a copyright line and `SPDX-License-Identifier: Apache-2.0 OR
+  MIT` in its first lines: 31 files lacked one or both. Comments only;
+  no behaviour changes.
 - The Biome and Oxlint findings Codacy reported are fixed: `node:`
   imports, optional chaining, template literals, `**`, `Number.isNaN`,
   unused bindings. `CommandLearningPresenter` is a plain object.
