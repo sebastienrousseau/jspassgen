@@ -31,7 +31,6 @@ jobs:
 
       - name: Run Codacy Analysis CLI
         uses: codacy/codacy-analysis-cli-action@562ee3e92b8e92df8b67e0a5ff8aa8e261919c08 # v4.4.7
-        continue-on-error: true
         with:
           project-token: ${{ secrets.CODACY_PROJECT_TOKEN }}
           verbose: true
@@ -40,9 +39,33 @@ jobs:
           gh-code-scanning-compat: true
           max-allowed-issues: 2147483647
 
+      # The CLI writes one SARIF run per tool, some tools twice, and
+      # upload-sarif rejects several runs under one category. Merge them
+      # into a single "Codacy" run whose rule ids keep the tool name.
+      - name: Merge the SARIF runs
+        run: |
+          set -euo pipefail
+          jq '{"$schema": .["$schema"], version: .version, runs: [{
+                tool: {driver: {name: "Codacy", informationUri: "https://www.codacy.com",
+                  rules: ([.runs[] | .tool.driver.name as $t
+                    | (.tool.driver.rules // [])[] | .id = ($t + "/" + .id)]
+                    | unique_by(.id))}},
+                results: [.runs[] | .tool.driver.name as $t
+                  | (.results // [])[] | del(.ruleIndex)
+                  | .ruleId = ($t + "/" + (.ruleId // "unknown"))]}]}' \
+            results.sarif > codacy.sarif
+          jq -r '.runs[0].results | group_by(.ruleId | split("/")[0])[]
+            | "\(.[0].ruleId | split("/")[0]): \(length)"' codacy.sarif
+
+      - name: Keep the SARIF
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codacy-sarif
+          path: codacy.sarif
+          retention-days: 14
+
       - name: Upload SARIF results file
         uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-        continue-on-error: true
         with:
-          sarif_file: results.sarif
+          sarif_file: codacy.sarif
           category: codacy-security
