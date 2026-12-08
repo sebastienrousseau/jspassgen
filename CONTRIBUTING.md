@@ -82,6 +82,8 @@ npm run build
 - [ ] Build succeeds (`npm run build`)
 - [ ] Documentation updated (if applicable)
 - [ ] CHANGELOG updated (if applicable)
+- [ ] Every commit is signed off (`git commit -s`), certifying the
+  [Developer Certificate of Origin](https://developercertificate.org/)
 
 ### PR Requirements
 1. **Clear title**: Describe what the PR does

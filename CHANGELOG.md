@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - README badge for the OpenSSF Best Practices entry (project 17738).
+- `GOVERNANCE.md` (decision making, roles, how changes are accepted,
+  continuity), `ROADMAP.md` (what the project will and will not do
+  through 2027) and `docs/ASSURANCE_CASE.md` (security requirements,
+  threat model, trust boundaries, design principles and the CWEs
+  countered), linked from the README.
+- `SECURITY.md` "Verifying a Release": checksums, `gh attestation
+  verify`, `npm audit signatures`, the tag signature against the
+  maintainer's GitHub signing keys, and a bit-for-bit rebuild from the
+  tag (checked for 0.0.25).
 
 ### Security
 
@@ -35,6 +44,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `docs/SECURITY.md` describes what the code does: it drops the
+  Argon2id integration, salts, memory-hard functions and NIST SP 800-132
+  compliance it claimed, none of which exist, and gives the entropy of
+  each type as measured with the CLI.
+- CONTRIBUTING asks for signed-off commits (Developer Certificate of
+  Origin).
 - The Biome and Oxlint findings Codacy reported are fixed: `node:`
   imports, optional chaining, template literals, `**`, `Number.isNaN`,
   unused bindings. `CommandLearningPresenter` is a plain object.

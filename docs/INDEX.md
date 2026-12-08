@@ -25,7 +25,8 @@ Learn how to use jspassgen for specific tasks and environments.
 | [Web UI Guide](./guides/README.md#web-ui-usage) | Use the browser-based password generator |
 | [Password Types](../README.md#password-types) | Choose between strong, memorable, and base64 passwords |
 | [Quantum-Resistant Mode](../README.md#quantum-resistant-mode) | Generate post-quantum secure passwords |
-| [Security Best Practices](./SECURITY.md) | Follow cryptographic security guidelines |
+| [Password Strength and Entropy](./SECURITY.md) | How entropy is counted and how to use the passwords safely |
+| [Assurance Case](./ASSURANCE_CASE.md) | Security requirements, threat model and the weaknesses countered |
 | [Contributing](../.github/CONTRIBUTING.md) | Contribute code, documentation, or bug reports |
 
 ### Reference
