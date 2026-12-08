@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verify`, `npm audit signatures`, the tag signature against the
   maintainer's GitHub signing keys, and a bit-for-bit rebuild from the
   tag (checked for 0.0.25).
+- `CITATION.cff` (the latest release, 0.0.25 of 2026-12-07),
+  `SUPPORT.md` (where to ask, the supported versions SECURITY.md gives,
+  response times) and `KEYS.asc` (the maintainer's SSH signing keys in
+  allowed-signers format; every tag from v0.0.1 to v0.0.25 verifies
+  against them), as ADR 0001 section 5 requires of every member.
 
 ### Security
 
