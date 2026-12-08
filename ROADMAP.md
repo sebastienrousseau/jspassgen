@@ -19,9 +19,13 @@ leaves that machine.
 [ADR 0001](docs/adr/0001-ecosystem-lockstep.md) defines ten repositories
 that release the same `0.0.x` version: this core, a CLI, an MCP server, a
 language server, SDKs for Python, Rust, Java, .NET and C++, and the site.
-Each member ships the same generation rules, entropy accounting and EFF
-word list, checked against the shared conformance vectors in
-[`conformance`](conformance).
+The JavaScript tools get the generation rules, entropy accounting and
+EFF word list by depending on this core. Each SDK is a native port that
+must pass the shared conformance kit in [`conformance`](conformance),
+which is committed here and replayed against this core on every test
+run. So far each SDK implements only the random source port; vendoring
+the kit (with `ci/core.ref`) and porting the generators against it is
+each SDK's next step.
 
 ### Security and assurance
 

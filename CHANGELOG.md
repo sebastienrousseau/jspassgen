@@ -67,6 +67,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   0.0.22 to 0.0.24 and the core 0.0.25, where it said only that every
   member shipped 0.0.22; and every release since 0.0.21 carries npm
   provenance, where it named 0.0.22 alone.
+- The README, `ROADMAP.md` and the SDK entries in `docs/ecosystem.json`
+  no longer say the SDKs are proven by, or checked against, the
+  conformance kit. No SDK vendors the kit or ports the generators yet;
+  each implements only the random source port. They now say so, and
+  that vendoring the kit and passing it as the generators are ported is
+  each SDK's next step, as ADR 0001 section 4 still requires. The
+  README also says where the other members stand on 0.0.25: merged to
+  main except the MCP server and the site, which have it in review, and
+  not yet tagged.
 
 ### Changed
 

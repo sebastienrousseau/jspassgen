@@ -140,8 +140,12 @@ Every member is listed in
 and, from the suite's first lockstep release, every member ships the same
 version ([ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md)).
 The JavaScript tools depend on the core and add no generation logic of
-their own; each SDK is a native port that is checked against the core's
-conformance kit as its generators land.
+their own. Each SDK is a native port that must pass the core's
+[conformance kit](https://github.com/sebastienrousseau/jspassgen/blob/main/conformance/README.md)
+(ADR 0001, section 4). The kit is committed in this repository and
+replayed against the core on every test run; so far each SDK implements
+only the random source port, and vendoring the kit and porting the
+generators against it is each SDK's next step.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
@@ -160,8 +164,10 @@ Every member has shipped each version from 0.0.22, the suite's first
 lockstep release, to 0.0.24: the core, CLI, MCP server and language
 server on npm, the SDKs on PyPI, crates.io, Maven Central and NuGet, the
 C++ SDK as a GitHub release, and the site at jspassgen.com. The core
-released 0.0.25 on 2026-12-07, first in the ADR's release order; the
-other members follow at 0.0.25. The SDKs are early: each README's
+released 0.0.25 on 2026-12-07, first in the ADR's release order. The
+CLI, the language server and the five SDKs have merged 0.0.25 to their
+main branches and the MCP server and the site have it in review; none
+of them has tagged it yet. The SDKs are early: each README's
 Capabilities at a glance says what works today.
 
 ---
