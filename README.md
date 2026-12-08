@@ -152,11 +152,13 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.com`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member shipped 0.0.22, the suite's first lockstep release: the core,
-CLI, MCP server and language server on npm, the SDKs on PyPI, crates.io,
-Maven Central and NuGet, the C++ SDK as a GitHub release, and the site at
-jspassgen.com. The SDKs are early: each README's Capabilities at a glance
-says what works today.
+Every member has shipped each version from 0.0.22, the suite's first
+lockstep release, to 0.0.24: the core, CLI, MCP server and language
+server on npm, the SDKs on PyPI, crates.io, Maven Central and NuGet, the
+C++ SDK as a GitHub release, and the site at jspassgen.com. The core
+released 0.0.25 on 2026-12-07, first in the ADR's release order; the
+other members follow at 0.0.25. The SDKs are early: each README's
+Capabilities at a glance says what works today.
 
 ---
 
@@ -355,8 +357,8 @@ fixed the web UI and Web Worker, which built the core without a word list:
 strength. The hosted demo picked up the fix once the Pages workflow began
 building from `main` (see [`CHANGELOG.md`](CHANGELOG.md)).
 
-0.0.22 is published to npm with provenance (SLSA provenance v1), and CI
-runs `npm audit` and a Codacy scan.
+Every release since 0.0.21 is published to npm with provenance (SLSA
+provenance v1), and CI runs `npm audit` and a Codacy scan.
 
 ---
 

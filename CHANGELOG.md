@@ -46,6 +46,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `test/` and `coverage/` directories and reported them up to date.
   `make install` ran `install-deps` as a shell command, which does not
   exist; it is now a prerequisite.
+- The README's release facts are current: every member has shipped
+  0.0.22 to 0.0.24 and the core 0.0.25, where it said only that every
+  member shipped 0.0.22; and every release since 0.0.21 carries npm
+  provenance, where it named 0.0.22 alone.
 
 ### Changed
 
