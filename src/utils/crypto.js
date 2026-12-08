@@ -1,7 +1,7 @@
 // Copyright © 2022-2024 JavaScript Password Generator (jspassgen). All rights reserved.
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-import { randomBytes, randomInt } from "crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { BASE64_CHARSET } from "../constants.js";
 import { recordEntropyUsage, recordAlgorithmUsage } from "./security-audit.js";
 import {

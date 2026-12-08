@@ -378,7 +378,7 @@ export const calculateEffectiveEntropy = (
   dictionaries,
 ) => {
   // Start with base entropy
-  let effectiveEntropy = composition.entropy;
+  const effectiveEntropy = composition.entropy;
 
   // Heavy reduction for common passwords
   if (dictionaries.some((d) => d.dictionary === "common_passwords")) {

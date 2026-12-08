@@ -11,15 +11,7 @@
 import { initTheme } from "./theme.js";
 import { createWebUIController } from "../../controllers/WebUIController.js";
 import { FormState } from "../../state/FormState.js";
-import { PRESET_PROFILES } from "../../../../config.js";
 import { createPasswordHistory, purgeStoredHistory } from "./history.js";
-
-// Use shared preset configurations from config.js
-// Extended with additional presets for web UI
-const PRESETS = {
-  ...PRESET_PROFILES,
-  "quantum-resistant": PRESET_PROFILES.quantum,
-};
 
 // State
 let controller;
@@ -151,34 +143,6 @@ function updateUIForType(type) {
   } else {
     elements.iterationLabel.textContent = "Chunks";
   }
-}
-
-/**
- * Applies a preset configuration.
- * @param {string} presetName - The preset name.
- */
-function applyPreset(presetName) {
-  const preset = PRESETS[presetName];
-  if (!preset) {
-    return;
-  }
-
-  // Update hidden type input
-  if (elements.typeInput) {
-    elements.typeInput.value = preset.type;
-  }
-
-  // Update button selection
-  selectTypeButton(preset.type);
-
-  if (preset.length) {
-    elements.lengthInput.value = preset.length;
-  }
-  elements.iterationInput.value = preset.iteration;
-  elements.separatorInput.value = preset.separator;
-
-  // Update UI
-  updateUIForType(preset.type);
 }
 
 /**
@@ -447,7 +411,7 @@ async function copyToClipboard() {
  */
 function showShortcutsDialog() {
   const dialog = document.getElementById("shortcuts-dialog");
-  if (dialog && dialog.showModal) {
+  if (dialog?.showModal) {
     dialog.showModal();
     announceToScreenReader(
       "Keyboard shortcuts dialog opened. Press Escape to close.",
@@ -460,7 +424,7 @@ function showShortcutsDialog() {
  */
 function closeShortcutsDialog() {
   const dialog = document.getElementById("shortcuts-dialog");
-  if (dialog && dialog.close) {
+  if (dialog?.close) {
     dialog.close();
   }
 }
@@ -470,7 +434,7 @@ function closeShortcutsDialog() {
  */
 function showAccessibilityDialog() {
   const dialog = document.getElementById("accessibility-dialog");
-  if (dialog && dialog.showModal) {
+  if (dialog?.showModal) {
     dialog.showModal();
     announceToScreenReader(
       "Accessibility statement dialog opened. Press Escape to close.",
@@ -483,7 +447,7 @@ function showAccessibilityDialog() {
  */
 function closeAccessibilityDialog() {
   const dialog = document.getElementById("accessibility-dialog");
-  if (dialog && dialog.close) {
+  if (dialog?.close) {
     dialog.close();
   }
 }
@@ -496,7 +460,7 @@ function closeAccessibilityDialog() {
 function calculateCrackTime(entropy) {
   // Assume 10 billion guesses per second (modern GPU cluster)
   const guessesPerSecond = 10000000000;
-  const totalCombinations = Math.pow(2, entropy);
+  const totalCombinations = 2 ** entropy;
   const secondsToCrack = totalCombinations / (2 * guessesPerSecond);
 
   if (secondsToCrack < 1) return "instantly";
@@ -566,7 +530,7 @@ function renderPasswordHistory() {
   elements.historyList.innerHTML = recent
     .map((pwd, index) => {
       const masked =
-        pwd.length > 20 ? pwd.slice(0, 10) + "..." + pwd.slice(-6) : pwd;
+        pwd.length > 20 ? `${pwd.slice(0, 10)}...${pwd.slice(-6)}` : pwd;
       return `
         <li class="password-history__item">
           <span class="password-history__password" title="${escapeHtml(pwd)}">${escapeHtml(masked)}</span>

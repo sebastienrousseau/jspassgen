@@ -9,8 +9,8 @@
  * @module NodeFsStorage
  */
 
-import { readFile, writeFile, unlink, mkdir, access } from "fs/promises";
-import { dirname, join } from "path";
+import { readFile, writeFile, unlink, mkdir, access } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { StoragePort } from "../../../packages/core/src/ports/index.js";
 
 /**

@@ -17,7 +17,7 @@
  * 4. Renders output
  */
 
-import { resolve } from "path";
+import { resolve } from "node:path";
 import { createCLIController } from "./CLIController.js";
 import { createService } from "../../packages/core/src/index.js";
 import { NodeCryptoRandom } from "../adapters/node/crypto-random.js";

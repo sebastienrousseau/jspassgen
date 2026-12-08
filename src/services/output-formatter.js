@@ -143,12 +143,12 @@ export function formatAsCSV(passwordData, options = {}) {
   let csv = "";
 
   if (includeHeaders) {
-    csv += headers.join(",") + "\n";
+    csv += `${headers.join(",")}\n`;
   }
 
   for (const item of passwordData) {
     const row = headers.map((header) => escapeCSVValue(item[header]));
-    csv += row.join(",") + "\n";
+    csv += `${row.join(",")}\n`;
   }
 
   return csv;
@@ -201,7 +201,6 @@ export function formatOutput(passwordData, format = "text", options = {}) {
       return formatAsYAML(passwordData, options);
     case "csv":
       return formatAsCSV(passwordData, options);
-    case "text":
     default:
       return formatAsText(passwordData, options);
   }

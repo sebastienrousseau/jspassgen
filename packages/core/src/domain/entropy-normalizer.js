@@ -80,7 +80,7 @@ export const calculateCustomEntropy = (config) => {
 
     const bitsPerChar = Math.log2(charsetSize);
     return length * iteration * bitsPerChar;
-  } catch (error) {
+  } catch {
     return 0;
   }
 };
@@ -196,7 +196,7 @@ export const ENTROPY_CALCULATOR_REGISTRY = {
  * Unified entropy normalization function.
  * Calculates entropy correctly for each generation method using consistent methodology.
  *
- * @param {string} password - The generated password (for validation/fallback)
+ * @param {string} _password - The generated password (unused, kept for the signature)
  * @param {string} type - Password type (diceware, custom, strong, base64, memorable, etc.)
  * @param {Object} config - Password generation configuration
  * @param {number} [config.length] - Length of each chunk (for chunk-based types)
@@ -207,7 +207,7 @@ export const ENTROPY_CALCULATOR_REGISTRY = {
  * @returns {number} Normalized entropy in bits
  * @throws {Error} If password type is not supported
  */
-export const normalizeEntropy = (password, type, config) => {
+export const normalizeEntropy = (_password, type, config) => {
   if (!type) {
     throw new Error("Password type is required for entropy calculation");
   }

@@ -238,7 +238,7 @@ export const displaySecurityAuditReport = (auditReport, config = {}) => {
       );
       console.log(
         `  ${colors.muted(icons.pointer)} entropy        ${colors.text(
-          (auditReport.password.entropy || "N/A") + " bits",
+          `${auditReport.password.entropy || "N/A"} bits`,
         )}`,
       );
 

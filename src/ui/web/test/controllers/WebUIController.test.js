@@ -6,7 +6,7 @@ import { describe, it, beforeEach } from "mocha";
 
 // Mock Web Crypto API for Node.js test environment
 if (typeof global !== "undefined" && !global.crypto) {
-  const { webcrypto } = await import("crypto");
+  const { webcrypto } = await import("node:crypto");
   global.crypto = webcrypto;
 }
 

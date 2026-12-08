@@ -14,7 +14,7 @@
  */
 
 import chalk from "chalk";
-import { createRequire } from "module";
+import { createRequire } from "node:module";
 import { capabilities, ColorDepth } from "./capabilities.js";
 import { strengthLabels } from "./tokens.js";
 import {
@@ -44,7 +44,7 @@ export const brand = {
   mini: () =>
     `  ✦ ${chalk.hex("#FF6B9D")("js")}${chalk.hex("#9D4EDD")("passgen")} ${chalk.hex("#4B5563")(`v${version}`)}`,
   inline: () =>
-    chalk.hex("#FF6B9D")("✦") + " " + chalk.hex("#9D4EDD")("jspassgen"),
+    `${chalk.hex("#FF6B9D")("✦")} ${chalk.hex("#9D4EDD")("jspassgen")}`,
   version: () => version,
 };
 
@@ -204,8 +204,11 @@ export const icons = {
 /**
  * Strip ANSI escape codes from string
  */
+const ESC = String.fromCharCode(27);
+const ANSI_SGR = new RegExp(`${ESC}\\[[0-9;]*m`, "g");
+
 export const stripAnsi = (str) => {
-  return str.replace(/\x1b\[[0-9;]*m/g, "");
+  return str.replace(ANSI_SGR, "");
 };
 
 /**

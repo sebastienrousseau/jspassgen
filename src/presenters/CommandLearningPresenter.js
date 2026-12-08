@@ -7,11 +7,11 @@
 
 import { colors, gradient, icons } from "../ui/theme.js";
 
-export class CommandLearningPresenter {
+export const CommandLearningPresenter = {
   /**
    * Generate equivalent CLI command
    */
-  static generateEquivalentCommand(config, preset, clipboard) {
+  generateEquivalentCommand(config, preset, clipboard) {
     let cliCommand = "jspassgen";
 
     if (preset) {
@@ -32,12 +32,12 @@ export class CommandLearningPresenter {
     }
 
     return cliCommand;
-  }
+  },
 
   /**
    * Generate command breakdown
    */
-  static generateCommandBreakdown(config, preset, clipboard) {
+  generateCommandBreakdown(config, preset, clipboard) {
     const breakdown = [];
 
     if (preset) {
@@ -67,14 +67,22 @@ export class CommandLearningPresenter {
     }
 
     return breakdown;
-  }
+  },
 
   /**
    * Display minimal command learning panel
    */
-  static displayCommandLearningPanel(config, clipboard, preset) {
-    const command = this.generateEquivalentCommand(config, preset, clipboard);
-    const breakdown = this.generateCommandBreakdown(config, preset, clipboard);
+  displayCommandLearningPanel(config, clipboard, preset) {
+    const command = CommandLearningPresenter.generateEquivalentCommand(
+      config,
+      preset,
+      clipboard,
+    );
+    const breakdown = CommandLearningPresenter.generateCommandBreakdown(
+      config,
+      preset,
+      clipboard,
+    );
 
     console.log("");
     console.log(`  ${gradient.primary("command")}`);
@@ -92,12 +100,12 @@ export class CommandLearningPresenter {
       }
       console.log("");
     }
-  }
+  },
 
   /**
    * Display next steps (minimal)
    */
-  static displayNextSteps(preset) {
+  displayNextSteps(preset) {
     console.log(`  ${colors.dim("next")}`);
     console.log("");
     console.log(
@@ -118,26 +126,38 @@ export class CommandLearningPresenter {
       );
     }
     console.log("");
-  }
+  },
 
   /**
    * Display full command learning (panel + next steps)
    */
-  static displayFullCommandLearning(config, clipboard, preset) {
-    this.displayCommandLearningPanel(config, clipboard, preset);
-    this.displayNextSteps(preset);
-  }
+  displayFullCommandLearning(config, clipboard, preset) {
+    CommandLearningPresenter.displayCommandLearningPanel(
+      config,
+      clipboard,
+      preset,
+    );
+    CommandLearningPresenter.displayNextSteps(preset);
+  },
 
   /**
    * Get command data for programmatic access
    */
-  static getCommandData(config, clipboard, preset) {
+  getCommandData(config, clipboard, preset) {
     return {
-      command: this.generateEquivalentCommand(config, preset, clipboard),
-      breakdown: this.generateCommandBreakdown(config, preset, clipboard),
+      command: CommandLearningPresenter.generateEquivalentCommand(
+        config,
+        preset,
+        clipboard,
+      ),
+      breakdown: CommandLearningPresenter.generateCommandBreakdown(
+        config,
+        preset,
+        clipboard,
+      ),
       preset,
       config,
       clipboard,
     };
-  }
-}
+  },
+};

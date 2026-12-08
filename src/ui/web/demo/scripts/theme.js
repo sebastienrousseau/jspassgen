@@ -13,10 +13,7 @@ const THEMES = ["light", "dark", "system"];
  * @returns {'light'|'dark'} The system preference.
  */
 function getSystemPreference() {
-  if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: light)").matches
-  ) {
+  if (window.matchMedia?.("(prefers-color-scheme: light)").matches) {
     return "light";
   }
   return "dark";

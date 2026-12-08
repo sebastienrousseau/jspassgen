@@ -39,10 +39,10 @@ export class ValidationViewModel {
    * @param {Object} validation - Core validation result.
    * @param {boolean} validation.isValid - Whether config is valid.
    * @param {string[]} validation.errors - Array of error messages.
-   * @param {FormState} [formState] - Optional form state for context.
+   * @param {FormState} [_formState] - Optional form state for context, unused.
    * @returns {ValidationViewModel} New view model instance.
    */
-  static fromValidationResult(validation, formState = null) {
+  static fromValidationResult(validation, _formState = null) {
     const fieldErrors = {
       type: null,
       length: null,
