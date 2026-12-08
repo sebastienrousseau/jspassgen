@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   conformance copy) is recorded as the Electronic Frontier Foundation's
   under CC BY 4.0, the licence EFF's copyright policy gives its
   original material, not under the project's licence.
+- `mise.toml` pins Node.js 22, the `engines` floor and the version CI
+  lints, builds and packs releases with.
 
 ### Security
 
