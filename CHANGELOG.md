@@ -41,6 +41,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The runs are merged into one before upload and failures fail the job.
 - stylelint runs on the web UI: `.stylelintrc.json` named uninstalled
   plugins and rules stylelint 16 removed, so the CSS was never linted.
+- `make test` and `make coverage` run again. The Makefile listed its
+  phony targets with commas, so make took `test` and `coverage` for the
+  `test/` and `coverage/` directories and reported them up to date.
+  `make install` ran `install-deps` as a shell command, which does not
+  exist; it is now a prerequisite.
 
 ### Changed
 

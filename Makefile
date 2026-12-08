@@ -17,10 +17,7 @@
 #
 
 # @HELP Install.
-install:
-	@echo
-	@echo "Installing..."
-	install-deps
+install: install-deps
 
 # @HELP Install npm dependencies.
 install-deps:
@@ -139,4 +136,4 @@ help:
 	@ echo ''
 
 
-.PHONY: clean, clean-cov, clean-node, coverage, help, install, install-deps, lint, node_modules, publish, run, run-base64, run-memorable, run-strong, test, update-deps
+.PHONY: build clean clean-cov clean-node coverage help install install-deps lint publish run run-base64 run-memorable run-strong test update-deps
