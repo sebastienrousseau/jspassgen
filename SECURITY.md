@@ -20,7 +20,7 @@ We take security vulnerabilities seriously. If you discover a security issue, pl
 1. **DO NOT** open a public GitHub issue for security vulnerabilities
 2. Report it privately through GitHub:
    [Report a vulnerability](https://github.com/sebastienrousseau/jspassgen/security/advisories/new),
-   or email hello@jspassgen.com
+   or email sebastienrousseau@users.noreply.github.com
 3. Include:
    - Description of the vulnerability
    - Steps to reproduce

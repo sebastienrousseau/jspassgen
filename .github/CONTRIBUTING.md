@@ -138,7 +138,7 @@ Contributors are recognized in:
 
 - 💬 [GitHub Discussions](https://github.com/sebastienrousseau/jspassgen/discussions) for questions
 - 🐛 [GitHub Issues](https://github.com/sebastienrousseau/jspassgen/issues) for bugs
-- 📧 Contact: hello@jspassgen.com
+- 📧 Contact: sebastienrousseau@users.noreply.github.com
 
 Thank you for contributing to making JavaScript Password Generator better!
 
