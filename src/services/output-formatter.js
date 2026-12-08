@@ -10,6 +10,8 @@
  * @module services/output-formatter
  */
 
+import { normalizeEntropy } from "../../packages/core/src/domain/entropy-normalizer.js";
+
 /**
  * Converts a CSV value to a safe string representation
  * @param {any} value - The value to convert
@@ -229,16 +231,48 @@ export function calculatePasswordStrength(password) {
 
   const entropy = Math.floor(password.length * Math.log2(charsetSize || 1));
 
-  let strength = "weak";
-  if (entropy >= 128) {
-    strength = "maximum";
-  } else if (entropy >= 80) {
-    strength = "strong";
-  } else if (entropy >= 50) {
-    strength = "medium";
-  }
+  return { strength: rateEntropy(entropy), entropy };
+}
 
-  return { strength, entropy };
+/**
+ * Maps entropy in bits to the strength label the CLI shows.
+ * @param {number} entropy - Entropy in bits
+ * @returns {string} weak, medium, strong or maximum
+ */
+function rateEntropy(entropy) {
+  if (entropy >= 128) {
+    return "maximum";
+  }
+  if (entropy >= 80) {
+    return "strong";
+  }
+  if (entropy >= 50) {
+    return "medium";
+  }
+  return "weak";
+}
+
+/**
+ * Analyzes a generated password by the entropy of the process that made
+ * it (type, length, word count), as the default CLI output does. Falls
+ * back to the character estimate only when the type gives no figure.
+ * @param {string} password - The generated password
+ * @param {Object} config - Password generation configuration
+ * @returns {Object} Strength analysis object
+ */
+function analyzeGenerated(password, config) {
+  if (config.type) {
+    try {
+      const bits = normalizeEntropy(password, config.type, config);
+      if (bits > 0) {
+        const entropy = Math.round(bits);
+        return { strength: rateEntropy(entropy), entropy };
+      }
+    } catch {
+      // No figure for this type: use the character estimate below.
+    }
+  }
+  return calculatePasswordStrength(password);
 }
 
 /**
@@ -249,7 +283,7 @@ export function calculatePasswordStrength(password) {
  */
 export function preparePasswordData(passwords, config) {
   return passwords.map((password) => {
-    const analysis = calculatePasswordStrength(password);
+    const analysis = analyzeGenerated(password, config);
 
     return {
       password,

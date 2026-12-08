@@ -13,6 +13,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - README badge for the OpenSSF Best Practices entry (project 17738).
 
+### Security
+
+- `--format json|yaml|csv` reported entropy from the characters in each
+  result instead of from how it was generated, as the default output
+  does. Six diceware words showed about 269 bits instead of 78 and were
+  rated `maximum` instead of `medium`; four memorable words showed
+  about 164 bits instead of 52; strong passwords of one configuration
+  showed different figures. `preparePasswordData` now uses the core
+  `normalizeEntropy`, and falls back to the character estimate only
+  when the type gives no figure.
+
 ### Fixed
 
 - Codacy results now reach GitHub code scanning. The CLI writes one
