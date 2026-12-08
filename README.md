@@ -161,14 +161,12 @@ generators against it is each SDK's next step.
 | [`jspassgen.com`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
 Every member has shipped each version from 0.0.22, the suite's first
-lockstep release, to 0.0.24: the core, CLI, MCP server and language
+lockstep release, to 0.0.25: the core, CLI, MCP server and language
 server on npm, the SDKs on PyPI, crates.io, Maven Central and NuGet, the
 C++ SDK as a GitHub release, and the site at jspassgen.com. The core
-released 0.0.25 on 2026-12-07, first in the ADR's release order. The
-CLI, the language server and the five SDKs have merged 0.0.25 to their
-main branches and the MCP server and the site have it in review; none
-of them has tagged it yet. The SDKs are early: each README's
-Capabilities at a glance says what works today.
+released 0.0.25 on 2026-12-07 and every other member on 2026-12-08, in
+the ADR's release order. The SDKs are early: each README's Capabilities
+at a glance says what works today.
 
 ---
 
