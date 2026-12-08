@@ -76,6 +76,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each type as measured with the CLI.
 - CONTRIBUTING asks for signed-off commits (Developer Certificate of
   Origin).
+- CONTRIBUTING (and its `.github/` copy) says what a reviewer checks
+  before approving: tests, CSPRNG-only randomness, entropy accounting,
+  no new dependency, docs and changelog, security implications, the
+  complexity ceilings and sign-off.
 - Every tracked JavaScript, TypeScript, CSS, HTML and shell source file
   carries a copyright line and an SPDX licence identifier in its first
   lines: 31 files lacked one or both. Comments only; no behaviour
