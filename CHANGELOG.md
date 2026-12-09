@@ -125,6 +125,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The README links the OpenSSF Best Practices entry
+  ([17738](https://www.bestpractices.dev/projects/17738)) from its
+  Security section, as the standards repository does, instead of a
+  seventh badge: the standard README template keeps the badge row to
+  six.
 - `docs/SECURITY.md` describes what the code does: it drops the
   Argon2id integration, salts, memory-hard functions and NIST SP 800-132
   compliance it claimed, none of which exist, and gives the entropy of
