@@ -77,6 +77,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- The workflows pass zizmor 1.33.1 (offline, default persona), which
+  found 4 high and 12 medium findings: the tag-triggered `release.yml`
+  no longer restores an npm cache that other workflows write (cache
+  poisoning); `coveralls.yml` drops a step that expanded `github.ref`
+  into its shell script (template injection); every `actions/checkout`
+  sets `persist-credentials: false`, since no job pushes (12 checkouts);
+  and the suite check runs on a published release instead of
+  `workflow_run`. One informational finding remains: the GitHub
+  Packages publish authenticates with `GITHUB_TOKEN`, as that registry
+  requires.
 - `--format json|yaml|csv` reported entropy from the characters in each
   result instead of from how it was generated, as the default output
   does. Six diceware words showed about 269 bits instead of 78 and were
