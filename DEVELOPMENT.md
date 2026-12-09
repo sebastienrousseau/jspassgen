@@ -139,3 +139,4 @@ The project follows strict Semantic Versioning and branch lifecycle invariants:
 3. **Single Active Release PR**: Across the repository, there is at most ONE active pull request targeting `master`, which must be `feat/v<next-version>`.
 4. **Branch Funneling**: Dependabot updates, security fixes, and feature commits are merged into `feat/v<next-version>`, never directly into `master`.
 5. **Signed Commits & Tags**: Commits and tags require cryptographic SSH signing.
+6. **Demo GIF**: When the CLI's output changes, re-render `.github/demo.gif` with `make demo`, publish it to cloudcdn.pro as `clients/jspassgen/v1/images/demo-<version>.gif`, and point the README's demo `<img src>` at `https://cloudcdn.pro/jspassgen/v1/images/demo-<version>.gif`. cloudcdn.pro serves `/jspassgen/v1/` as immutable for a year, so a published image is never replaced: every render gets the version in its name.

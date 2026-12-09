@@ -7,6 +7,11 @@
 # the README's Quick Start, then three `secure` passwords as CSV, each
 # with its strength and entropy. Every password shown is generated live
 # from the CSPRNG and used nowhere. No network.
+#
+# Then publish the new .github/demo.gif to cloudcdn.pro as
+# clients/jspassgen/v1/images/demo-<version>.gif and point the README's
+# demo image at it: cloudcdn.pro serves /jspassgen/v1/ as immutable, so
+# a published image never changes and each render gets a new name.
 Output .github/demo.gif
 
 Set Shell "bash"

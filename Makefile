@@ -79,10 +79,14 @@ run-memorable:
 	@echo "Running jspassgen with the memorable type..."
 	node . -t memorable -i 4 -s -
 
+# cloudcdn.pro serves /jspassgen/v1/ as immutable, so every render is
+# published under a new, versioned name and the README pointed at it.
 # @HELP Render .github/demo.gif from .github/demo.tape with vhs.
 demo:
 	@command -v vhs >/dev/null 2>&1 || { echo "demo: vhs not found (https://github.com/charmbracelet/vhs)"; exit 1; }
 	vhs .github/demo.tape
+	@echo "Next: publish .github/demo.gif to cloudcdn.pro as clients/jspassgen/v1/images/demo-<version>.gif"
+	@echo "and point the README's demo image at https://cloudcdn.pro/jspassgen/v1/images/demo-<version>.gif."
 
 
 #

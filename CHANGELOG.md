@@ -69,6 +69,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by `make demo` (vhs) from `.github/demo.tape`. It runs the CLI from the
   checkout: the `quick` preset, a six-word diceware passphrase and three
   `secure` passwords as CSV, each freshly generated and used nowhere.
+  The README loads it from cloudcdn.pro as `demo-0.0.26.gif`: cloudcdn.pro
+  serves `/jspassgen/v1/` as immutable for a year, so each render is
+  published under a versioned name, and the README, `DEVELOPMENT.md`,
+  the Makefile and the tape say to do so after `make demo`.
 
 ### Security
 

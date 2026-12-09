@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/jspassgen/v1/images/demo.gif" alt="The jspassgen CLI from a checkout: the quick preset prints four 14-character chunks rated maximum at 336 bits, a six-word diceware passphrase rated medium at 78 bits, then three secure passwords as CSV with their strength and entropy" width="100%" />
+  <img src="https://cloudcdn.pro/jspassgen/v1/images/demo-0.0.26.gif" alt="The jspassgen CLI from a checkout: the quick preset prints four 14-character chunks rated maximum at 336 bits, a six-word diceware passphrase rated medium at 78 bits, then three secure passwords as CSV with their strength and entropy" width="100%" />
 </p>
 
 ---
@@ -349,6 +349,12 @@ npm run verify:core    # packages/core has no platform imports
 npm run build          # formats, lints and packs dist/
 make demo              # renders .github/demo.gif with vhs
 ```
+
+cloudcdn.pro serves `/jspassgen/v1/` as immutable for a year, so a
+published image never changes. After `make demo`, publish the new
+`.github/demo.gif` to cloudcdn.pro as
+`clients/jspassgen/v1/images/demo-<version>.gif` and point the README's
+demo image at `https://cloudcdn.pro/jspassgen/v1/images/demo-<version>.gif`.
 
 The Quality Gates workflow runs lint and formatting, the test suite on
 Node.js 22 and 24 with coverage floors, the core, web UI and parity suites,
