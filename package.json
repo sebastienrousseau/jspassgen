@@ -72,6 +72,7 @@
     "/index.js",
     "/index.d.ts",
     "/Makefile",
+    "/NOTICE",
     "/packages/core",
     "/src",
     "/types"
@@ -152,13 +153,14 @@
   },
   "scripts": {
     "build": "npm run format && npm run lint:fix && npm run lint:markdown && npm run build:jspassgen && cat ./package.json | grep -v '\"private\":' > dist/package.json && npm pack ./dist",
-    "build:jspassgen": "npm run clean:dist && npm run create:directory && npm run create:docs && npm run copy:index && npm run copy:src && npm run copy:packages && npm run copy:types && npm run copy:readme && npm run copy:license && npm run copy:makefile && npm run copy:copyright && npm run filesize:distribution",
+    "build:jspassgen": "npm run clean:dist && npm run create:directory && npm run create:docs && npm run copy:index && npm run copy:src && npm run copy:packages && npm run copy:types && npm run copy:readme && npm run copy:license && npm run copy:makefile && npm run copy:copyright && npm run copy:notice && npm run filesize:distribution",
     "clean": "rimraf .nyc_output coverage",
     "clean:dist": "rimraf \"dist/\"",
     "copy:copyright": "cp COPYRIGHT dist/",
     "copy:index": "cp index.js dist/",
     "copy:license": "cp LICENSE dist/",
     "copy:makefile": "cp Makefile dist/",
+    "copy:notice": "cp NOTICE dist/",
     "copy:packages": "mkdirp dist/packages/core && cp -R ./packages/core/src dist/packages/core/src && cp packages/core/package.json dist/packages/core/",
     "copy:readme": "cp README.md dist/",
     "copy:src": "cp -R ./src dist/src",

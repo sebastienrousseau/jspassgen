@@ -50,6 +50,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with read-only permissions; the script uses Node.js built-ins only.
   Its tests stub `fetch` and cover each failure; it is linted and
   counted in coverage.
+- `NOTICE` credits the EFF Large Wordlist as CC BY 4.0 section 3(a)
+  asks: copyright 2016 Electronic Frontier Foundation, the source
+  (<https://www.eff.org/dice>), the licence and its URI, and the
+  changes (the 7,776 words kept in order, the dice numbers removed, the
+  list converted to JSON with descriptive fields), and states that the
+  rest of the project is Apache-2.0 OR MIT. The npm package ships it,
+  the README's License section credits the list, and the web UI footer
+  credits it with links to EFF and the licence, since its passphrases
+  draw from the list.
 - `docs/ecosystem.json` requires SHA256SUMS on the site's releases, as
   ADR 0001 section 5 requires of every member; every site release from
   0.0.22 has one.

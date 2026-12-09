@@ -421,3 +421,10 @@ provenance v1), and CI runs `npm audit` and a Codacy scan.
 
 Licensed under either [Apache License 2.0](LICENSE-APACHE) or
 [MIT](LICENSE-MIT), at your option.
+
+The passphrase word list is not: `src/dictionaries/eff-diceware.json`
+holds the [EFF Large Wordlist](https://www.eff.org/dice), copyright 2016
+Electronic Frontier Foundation, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its words are
+unchanged; the dice numbers were removed and the list converted to JSON.
+[`NOTICE`](NOTICE) gives the full credit.
