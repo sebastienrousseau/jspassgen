@@ -8,10 +8,12 @@
 # registry publication, and the site's VERSION and softwareVersion. Any
 # drift fails the job, one line per failure.
 #
-# It runs daily, after this repository's Release workflow completes, and on
-# demand. Without a version it checks the latest published core release;
-# Release leaves a draft, so on release day, once every member has
-# published, dispatch it with the new version.
+# It runs daily, when a core release is published, and on demand. A
+# published release is checked at its own tag; the daily run and a
+# dispatch without a version check the latest published core release.
+# The core releases first (ADR 0001, section 6), so the run on its
+# release fails until every other member has published; once they have,
+# dispatch it with the new version.
 #
 # Read-only: the token reads public tags, releases and files, and is sent
 # to api.github.com only. Nothing is installed; the script uses Node.js
@@ -21,9 +23,8 @@ name: Suite Consistency
 on:
   schedule:
     - cron: "43 5 * * *" # daily, 05:43 UTC
-  workflow_run:
-    workflows: ["Release"]
-    types: [completed]
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
       version:
@@ -54,5 +55,5 @@ jobs:
       - name: Check the suite
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version }}
+          VERSION: ${{ inputs.version || github.event.release.tag_name }}
         run: node scripts/check-ecosystem.mjs ${VERSION:+"$VERSION"}

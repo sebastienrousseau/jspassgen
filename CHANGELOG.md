@@ -49,8 +49,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   crates.io, Maven Central or NuGet and not yanked; and the site's
   `VERSION` on main and jspassgen.com's `softwareVersion` match. It
   prints one line per member, or per failure, and fails on any drift.
-  The workflow runs daily, after the Release workflow and on demand,
-  with read-only permissions; the script uses Node.js built-ins only.
+  The workflow runs daily, when a core release is published (checking
+  its tag) and on demand, with read-only permissions; the script uses
+  Node.js built-ins only.
   Its tests stub `fetch` and cover each failure; it is linted and
   counted in coverage.
 - `NOTICE` credits the EFF Large Wordlist as CC BY 4.0 section 3(a)
