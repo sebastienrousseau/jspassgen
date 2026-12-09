@@ -23,7 +23,7 @@ import {
 export const OWNER = "acme";
 export const VERSION = "0.0.25";
 export const SITE = "https://site.test";
-export const NPM = "https://registry.npmjs.org/@acme%2Fcore/0.0.25";
+export const NPM = "https://registry.npmjs.org/%40acme%2Fcore/0.0.25";
 export const PYPI = "https://pypi.org/pypi/py/0.0.25/json";
 export const CRATES = "https://crates.io/api/v1/crates/rs/0.0.25";
 export const MAVEN =

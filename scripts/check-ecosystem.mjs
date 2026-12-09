@@ -53,7 +53,7 @@ const SOFTWARE_VERSION = /"softwareVersion"\s*:\s*"([^"]*)"/g;
 /** Where each registry answers for one version of one package. */
 const REGISTRIES = {
   npm: (id, version) =>
-    `https://registry.npmjs.org/${id.replace("/", "%2F")}/${version}`,
+    `https://registry.npmjs.org/${encodeURIComponent(id)}/${version}`,
   pypi: (id, version) => `https://pypi.org/pypi/${id}/${version}/json`,
   crates: (id, version) => `https://crates.io/api/v1/crates/${id}/${version}`,
   maven: (id, version) => {
