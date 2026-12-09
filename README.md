@@ -168,6 +168,15 @@ released 0.0.25 on 2026-12-07 and every other member on 2026-12-08, in
 the ADR's release order. The SDKs are early: each README's Capabilities
 at a glance says what works today.
 
+The Suite Consistency workflow checks the published suite daily, after
+each core release and on demand (ADR 0001, section 7):
+[`scripts/check-ecosystem.mjs`](https://github.com/sebastienrousseau/jspassgen/blob/main/scripts/check-ecosystem.mjs) verifies
+each active member's signed tag, its GitHub release title and
+checksums, its registry publication, and the site's `VERSION`, and
+fails on any drift. Run it with `node scripts/check-ecosystem.mjs
+[version]`; it checks the latest core release by default and reads
+`GITHUB_TOKEN` when set.
+
 ---
 
 ## Capabilities at a glance

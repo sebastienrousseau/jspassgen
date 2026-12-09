@@ -34,6 +34,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   original material, not under the project's licence.
 - `mise.toml` pins Node.js 22, the `engines` floor and the version CI
   lints, builds and packs releases with.
+- `scripts/check-ecosystem.mjs` and the Suite Consistency workflow, as
+  ADR 0001 section 7 specifies. For every active member of
+  `docs/ecosystem.json` at one version (the latest core release, or the
+  version given), it checks the tag is annotated, signed and verified
+  by GitHub, with the message `<name> v<version>`; the GitHub release
+  is published and titled `<name> <version>`; SHA256SUMS lists every
+  asset with its SHA-256, except the provenance bundle, which is signed
+  over SHA256SUMS and so can only be listed in the release notes, whose
+  Checksums block must list every asset; the version is on npm, PyPI,
+  crates.io, Maven Central or NuGet and not yanked; and the site's
+  `VERSION` on main and jspassgen.com's `softwareVersion` match. It
+  prints one line per member, or per failure, and fails on any drift.
+  The workflow runs daily, after the Release workflow and on demand,
+  with read-only permissions; the script uses Node.js built-ins only.
+  Its tests stub `fetch` and cover each failure; it is linted and
+  counted in coverage.
+- `docs/ecosystem.json` requires SHA256SUMS on the site's releases, as
+  ADR 0001 section 5 requires of every member; every site release from
+  0.0.22 has one.
 - A terminal demo under the README badges: `.github/demo.gif`, rendered
   by `make demo` (vhs) from `.github/demo.tape`. It runs the CLI from the
   checkout: the `quick` preset, a six-word diceware passphrase and three

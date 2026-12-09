@@ -140,7 +140,7 @@
         "ids": []
       },
       "versionFile": "VERSION",
-      "releaseAssets": [],
+      "releaseAssets": ["SHA256SUMS"],
       "status": "active"
     }
   ]

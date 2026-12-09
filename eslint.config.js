@@ -32,7 +32,7 @@ export default [
   },
   importPlugin.flatConfigs.recommended,
   {
-    files: ["*.js", "src/**/*.js"],
+    files: ["*.js", "src/**/*.js", "scripts/check-ecosystem.mjs"],
     languageOptions: {
       // `env: { es6: true, node: true }` has no flat-config equivalent;
       // the globals it supplied come from the `globals` package instead.

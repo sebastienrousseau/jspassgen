@@ -169,8 +169,8 @@
     "filesize:distribution": "filesizes dist/ > dist/Report.txt",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint \"./*.js\" \"./src/**/*.js\"",
-    "lint:fix": "eslint \"./*.js\" \"./src/**/*.js\" --fix",
+    "lint": "eslint \"./*.js\" \"./src/**/*.js\" ./scripts/check-ecosystem.mjs",
+    "lint:fix": "eslint \"./*.js\" \"./src/**/*.js\" ./scripts/check-ecosystem.mjs --fix",
     "lint:markdown": "remark \"./*.md\" \"./src/**/*.md\" \"./.github/**/*.md\"",
     "lint:core": "eslint packages/core/src --config packages/core/eslint.config.js",
     "lint:web": "eslint src/ui/web --config src/ui/web/eslint.config.js",
@@ -243,6 +243,7 @@
       "src/**/*.test.js",
       "**/*.d.ts",
       "scripts/**",
+      "!scripts/check-ecosystem.mjs",
       "benchmarks/**",
       "src/workers/**",
       "src/ui/web/hooks/**",
@@ -259,7 +260,8 @@
     "include": [
       "src/**",
       "packages/core/src/**",
-      "index.js"
+      "index.js",
+      "scripts/check-ecosystem.mjs"
     ],
     "reporter": [
       "text",
