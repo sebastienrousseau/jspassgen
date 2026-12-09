@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.26] - 2026-12-10
 
 ### Added
 
@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verify`, `npm audit signatures`, the tag signature against the
   maintainer's GitHub signing keys, and a bit-for-bit rebuild from the
   tag (checked for 0.0.25).
-- `CITATION.cff` (the latest release, 0.0.25 of 2026-12-07),
+- `CITATION.cff` (the latest release, 0.0.26 of 2026-12-10),
   `SUPPORT.md` (where to ask, the supported versions SECURITY.md gives,
   response times) and `KEYS.asc` (the maintainer's SSH signing keys in
   allowed-signers format; every tag from v0.0.1 to v0.0.25 verifies
@@ -110,18 +110,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `make install` ran `install-deps` as a shell command, which does not
   exist; it is now a prerequisite.
 - The README's release facts are current: every member has shipped
-  0.0.22 to 0.0.24 and the core 0.0.25, where it said only that every
-  member shipped 0.0.22; and every release since 0.0.21 carries npm
-  provenance, where it named 0.0.22 alone.
+  each version from 0.0.22 to 0.0.26, and all of them released 0.0.26
+  on 2026-12-10 in the ADR's release order, where it said only that
+  every member shipped 0.0.22; and every release since 0.0.21 carries
+  npm provenance, where it named 0.0.22 alone.
 - The README, `ROADMAP.md` and the SDK entries in `docs/ecosystem.json`
   no longer say the SDKs are proven by, or checked against, the
   conformance kit. No SDK vendors the kit or ports the generators yet;
   each implements only the random source port. They now say so, and
   that vendoring the kit and passing it as the generators are ported is
-  each SDK's next step, as ADR 0001 section 4 still requires. The
-  README also says where the other members stand on 0.0.25: merged to
-  main except the MCP server and the site, which have it in review, and
-  not yet tagged.
+  each SDK's next step, as ADR 0001 section 4 still requires.
 
 ### Changed
 

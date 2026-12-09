@@ -13,15 +13,15 @@
 
 ## Supported versions
 
-The latest release, `0.0.25`, receives fixes, and `main` is where they
+The latest release, `0.0.26`, receives fixes, and `main` is where they
 land; older `0.0.x` versions do not, as [SECURITY.md](SECURITY.md#supported-versions)
 states. The unscoped `jspassgen` package stopped at 0.0.19: use
 `@sebastienrousseau/jspassgen`.
 
 | Version    | Status         | Supported |
 | :--------- | :------------- | :-------- |
-| `0.0.25`   | Latest release | Yes       |
-| `< 0.0.25` | Superseded     | No        |
+| `0.0.26`   | Latest release | Yes       |
+| `< 0.0.26` | Superseded     | No        |
 | `main`     | In development | Yes       |
 
 ## Questions and bugs

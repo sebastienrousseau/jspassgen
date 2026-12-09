@@ -12,8 +12,8 @@ authors:
     given-names: Sebastien
 # The latest release. The release commit moves both fields with
 # package.json.
-version: "0.0.25"
-date-released: "2026-12-07"
+version: "0.0.26"
+date-released: "2026-12-10"
 # Dual-licensed, at the user's option (LICENSE-APACHE, LICENSE-MIT).
 license:
   - Apache-2.0
