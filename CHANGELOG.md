@@ -32,8 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   conformance copy) is recorded as the Electronic Frontier Foundation's
   under CC BY 4.0, the licence EFF's copyright policy gives its
   original material, not under the project's licence.
-- `mise.toml` pins Node.js 22, the `engines` floor and the version CI
-  lints, builds and packs releases with.
+- `mise.toml` pins the local toolchain to Node.js 24.23.0 (2026-11-30),
+  whose npm 11.21.3 honours `min-release-age`; the npm of Node.js 22
+  (10.x) and of Node.js 24.14.0 (11.9.0) ignore it. The supported
+  runtime stays Node.js 22 and newer, and CI keeps building on 22 and
+  testing on 22 and 24. `DEVELOPMENT.md` names the toolchain.
 - `scripts/check-ecosystem.mjs` and the Suite Consistency workflow, as
   ADR 0001 section 7 specifies. For every active member of
   `docs/ecosystem.json` at one version (the latest core release, or the

@@ -8,8 +8,11 @@ This guide describes how to set up the development environment, execute tests, v
 
 ## 1. Prerequisites
 
-- **Node.js**: `^22.0.0` or `>=24.0.0`
-- **npm**: `^10.0.0`
+- **Node.js**: 22.0.0 or newer is supported (`engines` in
+  `package.json`); CI tests 22 and 24.
+- **Local toolchain**: `mise install` provides Node.js 24.23.0, pinned in
+  `mise.toml`, whose npm 11.21.3 honours `min-release-age`. The npm of
+  Node.js 22 (10.x) ignores it.
 - **Git**: Configured with SSH commit signing (`commit.gpgsign = true`)
 
 Verify your local toolchain:

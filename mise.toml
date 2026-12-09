@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 #
-# Pinned toolchain: `mise install` provides it. Node.js 22 is the floor
-# (`engines` in package.json) and the version CI lints, builds and packs
-# the release tarball with; the test matrix also runs Node.js 24.
+# Local toolchain: `mise install` provides it. Node.js 24.23.0
+# (2026-11-30) bundles npm 11.21.3, which honours `min-release-age`;
+# the npm of Node.js 22 (10.x) and of mise's Node.js 24.14.0 (11.9.0)
+# ignore it. The supported runtime stays Node.js 22 and newer
+# (`engines` in package.json): CI lints, builds and packs the release
+# tarball on Node.js 22, and tests on 22 and 24.
 [tools]
-node = "22"
+node = "24.23.0"
