@@ -125,6 +125,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed. Dependabot now also
+  updates the GitHub Actions (weekly, grouped), as in the other members:
+  the core's SHA-pinned actions had no update source.
 - The README links the OpenSSF Best Practices entry
   ([17738](https://www.bestpractices.dev/projects/17738)) from its
   Security section, as the standards repository does, instead of a
