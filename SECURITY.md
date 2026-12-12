@@ -8,8 +8,8 @@ older `0.0.x` versions do not. The unscoped `jspassgen` package stopped at
 
 | Version  | Receives security fixes? |
 | -------- | ------------------------ |
-| 0.0.25   | Yes (latest)             |
-| < 0.0.25 | No                       |
+| 0.0.26   | Yes (latest)             |
+| < 0.0.26 | No                       |
 
 ## Reporting a Vulnerability
 

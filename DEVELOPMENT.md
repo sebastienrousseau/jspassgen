@@ -8,8 +8,11 @@ This guide describes how to set up the development environment, execute tests, v
 
 ## 1. Prerequisites
 
-- **Node.js**: `^22.0.0` or `>=24.0.0`
-- **npm**: `^10.0.0`
+- **Node.js**: 22.0.0 or newer is supported (`engines` in
+  `package.json`); CI tests 22 and 24.
+- **Local toolchain**: `mise install` provides Node.js 24.23.0, pinned in
+  `mise.toml`, whose npm 11.21.3 honours `min-release-age`. The npm of
+  Node.js 22 (10.x) ignores it.
 - **Git**: Configured with SSH commit signing (`commit.gpgsign = true`)
 
 Verify your local toolchain:
@@ -136,3 +139,4 @@ The project follows strict Semantic Versioning and branch lifecycle invariants:
 3. **Single Active Release PR**: Across the repository, there is at most ONE active pull request targeting `master`, which must be `feat/v<next-version>`.
 4. **Branch Funneling**: Dependabot updates, security fixes, and feature commits are merged into `feat/v<next-version>`, never directly into `master`.
 5. **Signed Commits & Tags**: Commits and tags require cryptographic SSH signing.
+6. **Demo GIF**: When the CLI's output changes, re-render `.github/demo.gif` with `make demo`, publish it to cloudcdn.pro as `clients/jspassgen/v1/images/demo-<version>.gif`, and point the README's demo `<img src>` at `https://cloudcdn.pro/jspassgen/v1/images/demo-<version>.gif`. cloudcdn.pro serves `/jspassgen/v1/` as immutable for a year, so a published image is never replaced: every render gets the version in its name.

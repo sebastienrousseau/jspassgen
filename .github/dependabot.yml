@@ -12,9 +12,26 @@
 #
 
 version: 2
+# Every ecosystem waits 7 days after a release before it proposes an
+# update (cooldown), the minimum release age applied to every
+# dependency. A cooldown never delays a security update.
 updates:
   - package-ecosystem: "npm"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     directory: "/"
     schedule:
       interval: "daily"
+
+  - package-ecosystem: "github-actions"
+    cooldown:
+      default-days: 7
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      github-actions:
+        patterns:
+          - "*"

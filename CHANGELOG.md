@@ -7,7 +7,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.26] - 2026-12-10
 
 ### Added
 
@@ -21,9 +21,72 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verify`, `npm audit signatures`, the tag signature against the
   maintainer's GitHub signing keys, and a bit-for-bit rebuild from the
   tag (checked for 0.0.25).
+- `CITATION.cff` (the latest release, 0.0.26 of 2026-12-10),
+  `SUPPORT.md` (where to ask, the supported versions SECURITY.md gives,
+  response times) and `KEYS.asc` (the maintainer's SSH signing keys in
+  allowed-signers format; every tag from v0.0.1 to v0.0.25 verifies
+  against them), as ADR 0001 section 5 requires of every member.
+- `REUSE.toml`, `DCO.txt` and `LICENSES/`: every file's copyright and
+  licence is machine-readable, and `reuse lint` passes (REUSE 3.3). The
+  EFF Large Wordlist (`src/dictionaries/eff-diceware.json` and its
+  conformance copy) is recorded as the Electronic Frontier Foundation's
+  under CC BY 4.0, the licence EFF's copyright policy gives its
+  original material, not under the project's licence.
+- `mise.toml` pins the local toolchain to Node.js 24.23.0 (2026-11-30),
+  whose npm 11.21.3 honours `min-release-age`; the npm of Node.js 22
+  (10.x) and of Node.js 24.14.0 (11.9.0) ignore it. The supported
+  runtime stays Node.js 22 and newer, and CI keeps building on 22 and
+  testing on 22 and 24. `DEVELOPMENT.md` names the toolchain.
+- `scripts/check-ecosystem.mjs` and the Suite Consistency workflow, as
+  ADR 0001 section 7 specifies. For every active member of
+  `docs/ecosystem.json` at one version (the latest core release, or the
+  version given), it checks the tag is annotated, signed and verified
+  by GitHub, with the message `<name> v<version>`; the GitHub release
+  is published and titled `<name> <version>`; SHA256SUMS lists every
+  asset with its SHA-256, except the provenance bundle, which is signed
+  over SHA256SUMS and so can only be listed in the release notes, whose
+  Checksums block must list every asset; the version is on npm, PyPI,
+  crates.io, Maven Central or NuGet and not yanked; and the site's
+  `VERSION` on main and jspassgen.com's `softwareVersion` match. It
+  prints one line per member, or per failure, and fails on any drift.
+  The workflow runs daily, when a core release is published (checking
+  its tag) and on demand, with read-only permissions; the script uses
+  Node.js built-ins only.
+  Its tests stub `fetch` and cover each failure; it is linted and
+  counted in coverage.
+- `NOTICE` credits the EFF Large Wordlist as CC BY 4.0 section 3(a)
+  asks: copyright 2016 Electronic Frontier Foundation, the source
+  (<https://www.eff.org/dice>), the licence and its URI, and the
+  changes (the 7,776 words kept in order, the dice numbers removed, the
+  list converted to JSON with descriptive fields), and states that the
+  rest of the project is Apache-2.0 OR MIT. The npm package ships it,
+  the README's License section credits the list, and the web UI footer
+  credits it with links to EFF and the licence, since its passphrases
+  draw from the list.
+- `docs/ecosystem.json` requires SHA256SUMS on the site's releases, as
+  ADR 0001 section 5 requires of every member; every site release from
+  0.0.22 has one.
+- A terminal demo under the README badges: `.github/demo.gif`, rendered
+  by `make demo` (vhs) from `.github/demo.tape`. It runs the CLI from the
+  checkout: the `quick` preset, a six-word diceware passphrase and three
+  `secure` passwords as CSV, each freshly generated and used nowhere.
+  The README loads it from cloudcdn.pro as `demo-0.0.26.gif`: cloudcdn.pro
+  serves `/jspassgen/v1/` as immutable for a year, so each render is
+  published under a versioned name, and the README, `DEVELOPMENT.md`,
+  the Makefile and the tape say to do so after `make demo`.
 
 ### Security
 
+- The workflows pass zizmor 1.33.1 (offline, default persona), which
+  found 4 high and 12 medium findings: the tag-triggered `release.yml`
+  no longer restores an npm cache that other workflows write (cache
+  poisoning); `coveralls.yml` drops a step that expanded `github.ref`
+  into its shell script (template injection); every `actions/checkout`
+  sets `persist-credentials: false`, since no job pushes (12 checkouts);
+  and the suite check runs on a published release instead of
+  `workflow_run`. One informational finding remains: the GitHub
+  Packages publish authenticates with `GITHUB_TOKEN`, as that registry
+  requires.
 - `--format json|yaml|csv` reported entropy from the characters in each
   result instead of from how it was generated, as the default output
   does. Six diceware words showed about 269 bits instead of 78 and were
@@ -41,15 +104,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The runs are merged into one before upload and failures fail the job.
 - stylelint runs on the web UI: `.stylelintrc.json` named uninstalled
   plugins and rules stylelint 16 removed, so the CSS was never linted.
+- `make test` and `make coverage` run again. The Makefile listed its
+  phony targets with commas, so make took `test` and `coverage` for the
+  `test/` and `coverage/` directories and reported them up to date.
+  `make install` ran `install-deps` as a shell command, which does not
+  exist; it is now a prerequisite.
+- The README's release facts are current: every member has shipped
+  each version from 0.0.22 to 0.0.26, and all of them released 0.0.26
+  on 2026-12-10 in the ADR's release order, where it said only that
+  every member shipped 0.0.22; and every release since 0.0.21 carries
+  npm provenance, where it named 0.0.22 alone.
+- The README, `ROADMAP.md` and the SDK entries in `docs/ecosystem.json`
+  no longer say the SDKs are proven by, or checked against, the
+  conformance kit. No SDK vendors the kit or ports the generators yet;
+  each implements only the random source port. They now say so, and
+  that vendoring the kit and passing it as the generators are ported is
+  each SDK's next step, as ADR 0001 section 4 still requires.
 
 ### Changed
 
+- Dependabot waits 7 days after a release before it proposes an update
+  (`cooldown` `default-days: 7` on every ecosystem in
+  `.github/dependabot.yml`), the minimum release age applied to every
+  dependency. Security updates are not delayed. Dependabot now also
+  updates the GitHub Actions (weekly, grouped), as in the other members:
+  the core's SHA-pinned actions had no update source.
+- The README links the OpenSSF Best Practices entry
+  ([17738](https://www.bestpractices.dev/projects/17738)) from its
+  Security section, as the standards repository does, instead of a
+  seventh badge: the standard README template keeps the badge row to
+  six.
 - `docs/SECURITY.md` describes what the code does: it drops the
   Argon2id integration, salts, memory-hard functions and NIST SP 800-132
   compliance it claimed, none of which exist, and gives the entropy of
   each type as measured with the CLI.
 - CONTRIBUTING asks for signed-off commits (Developer Certificate of
   Origin).
+- CONTRIBUTING (and its `.github/` copy) says what a reviewer checks
+  before approving: tests, CSPRNG-only randomness, entropy accounting,
+  no new dependency, docs and changelog, security implications, the
+  complexity ceilings and sign-off.
+- Every tracked JavaScript, TypeScript, CSS, HTML and shell source file
+  carries a copyright line and an SPDX licence identifier in its first
+  lines: 31 files lacked one or both. Comments only; no behaviour
+  changes.
 - The Biome and Oxlint findings Codacy reported are fixed: `node:`
   imports, optional chaining, template literals, `**`, `Number.isNaN`,
   unused bindings. `CommandLearningPresenter` is a plain object.

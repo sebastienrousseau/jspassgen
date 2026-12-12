@@ -15,9 +15,12 @@
   <a href="https://www.npmjs.com/package/@sebastienrousseau/jspassgen"><img src="https://img.shields.io/npm/v/@sebastienrousseau/jspassgen?style=for-the-badge&color=fc8d62&logo=npm" alt="Registry" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/jspassgen/blob/main/docs/API.md"><img src="https://img.shields.io/badge/docs-API-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/jspassgen"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/jspassgen?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="https://www.bestpractices.dev/projects/17738"><img src="https://img.shields.io/cii/level/17738?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE-APACHE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Node.js-22%2B-93450a.svg?style=for-the-badge&logo=node.js" alt="Node.js 22 or newer" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="https://cloudcdn.pro/jspassgen/v1/images/demo-0.0.26.gif" alt="The jspassgen CLI from a checkout: the quick preset prints four 14-character chunks rated maximum at 336 bits, a six-word diceware passphrase rated medium at 78 bits, then three secure passwords as CSV with their strength and entropy" width="100%" />
 </p>
 
 ---
@@ -136,8 +139,12 @@ Every member is listed in
 and, from the suite's first lockstep release, every member ships the same
 version ([ADR 0001](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/adr/0001-ecosystem-lockstep.md)).
 The JavaScript tools depend on the core and add no generation logic of
-their own; each SDK is a native port that is checked against the core's
-conformance kit as its generators land.
+their own. Each SDK is a native port that must pass the core's
+[conformance kit](https://github.com/sebastienrousseau/jspassgen/blob/main/conformance/README.md)
+(ADR 0001, section 4). The kit is committed in this repository and
+replayed against the core on every test run; so far each SDK implements
+only the random source port, and vendoring the kit and porting the
+generators against it is each SDK's next step.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
@@ -152,11 +159,22 @@ conformance kit as its generators land.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.com`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member shipped 0.0.22, the suite's first lockstep release: the core,
-CLI, MCP server and language server on npm, the SDKs on PyPI, crates.io,
-Maven Central and NuGet, the C++ SDK as a GitHub release, and the site at
-jspassgen.com. The SDKs are early: each README's Capabilities at a glance
-says what works today.
+Every member has shipped each version from 0.0.22, the suite's first
+lockstep release, to 0.0.26: the core, CLI, MCP server and language
+server on npm, the SDKs on PyPI, crates.io, Maven Central and NuGet, the
+C++ SDK as a GitHub release, and the site at jspassgen.com. Every member
+released 0.0.26, the suite's fifth lockstep release, on 2026-12-10, in
+the ADR's release order. The SDKs are early: each README's Capabilities
+at a glance says what works today.
+
+The Suite Consistency workflow checks the published suite daily, after
+each core release and on demand (ADR 0001, section 7):
+[`scripts/check-ecosystem.mjs`](https://github.com/sebastienrousseau/jspassgen/blob/main/scripts/check-ecosystem.mjs) verifies
+each active member's signed tag, its GitHub release title and
+checksums, its registry publication, and the site's `VERSION`, and
+fails on any drift. Run it with `node scripts/check-ecosystem.mjs
+[version]`; it checks the latest core release by default and reads
+`GITHUB_TOKEN` when set.
 
 ---
 
@@ -328,7 +346,14 @@ npm run format:check   # Prettier
 npm run lint:markdown  # remark
 npm run verify:core    # packages/core has no platform imports
 npm run build          # formats, lints and packs dist/
+make demo              # renders .github/demo.gif with vhs
 ```
+
+cloudcdn.pro serves `/jspassgen/v1/` as immutable for a year, so a
+published image never changes. After `make demo`, publish the new
+`.github/demo.gif` to cloudcdn.pro as
+`clients/jspassgen/v1/images/demo-<version>.gif` and point the README's
+demo image at `https://cloudcdn.pro/jspassgen/v1/images/demo-<version>.gif`.
 
 The Quality Gates workflow runs lint and formatting, the test suite on
 Node.js 22 and 24 with coverage floors, the core, web UI and parity suites,
@@ -355,8 +380,11 @@ fixed the web UI and Web Worker, which built the core without a word list:
 strength. The hosted demo picked up the fix once the Pages workflow began
 building from `main` (see [`CHANGELOG.md`](CHANGELOG.md)).
 
-0.0.22 is published to npm with provenance (SLSA provenance v1), and CI
-runs `npm audit` and a Codacy scan.
+Every release since 0.0.21 is published to npm with provenance (SLSA
+provenance v1), and CI runs `npm audit` and a Codacy scan.
+
+The project holds the
+[OpenSSF Best Practices passing badge](https://www.bestpractices.dev/projects/17738).
 
 ---
 
@@ -401,3 +429,10 @@ runs `npm audit` and a Codacy scan.
 
 Licensed under either [Apache License 2.0](LICENSE-APACHE) or
 [MIT](LICENSE-MIT), at your option.
+
+The passphrase word list is not: `src/dictionaries/eff-diceware.json`
+holds the [EFF Large Wordlist](https://www.eff.org/dice), copyright 2016
+Electronic Frontier Foundation, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its words are
+unchanged; the dice numbers were removed and the list converted to JSON.
+[`NOTICE`](NOTICE) gives the full credit.

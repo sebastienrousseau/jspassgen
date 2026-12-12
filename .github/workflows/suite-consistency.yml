@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+#
+# Suite consistency (docs/adr/0001-ecosystem-lockstep.md, section 7).
+#
+# scripts/check-ecosystem.mjs checks every `active` member of
+# docs/ecosystem.json at one version: the signed annotated tag, the
+# published GitHub release titled `<name> <version>` and its checksums, the
+# registry publication, and the site's VERSION and softwareVersion. Any
+# drift fails the job, one line per failure.
+#
+# It runs daily, when a core release is published, and on demand. A
+# published release is checked at its own tag; the daily run and a
+# dispatch without a version check the latest published core release.
+# The core releases first (ADR 0001, section 6), so the run on its
+# release fails until every other member has published; once they have,
+# dispatch it with the new version.
+#
+# Read-only: the token reads public tags, releases and files, and is sent
+# to api.github.com only. Nothing is installed; the script uses Node.js
+# built-ins.
+name: Suite Consistency
+
+on:
+  schedule:
+    - cron: "43 5 * * *" # daily, 05:43 UTC
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to check, such as 0.0.26 (default: the latest published core release)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suite-consistency
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check every active member
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+      - name: Check the suite
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || github.event.release.tag_name }}
+        run: node scripts/check-ecosystem.mjs ${VERSION:+"$VERSION"}

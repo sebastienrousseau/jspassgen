@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 set -euo pipefail
 

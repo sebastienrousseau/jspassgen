@@ -1,0 +1,32 @@
+jspassgen (JavaScript Password Generator)
+Copyright 2022-2026 Sebastien Rousseau
+https://github.com/sebastienrousseau/jspassgen
+
+jspassgen is licensed under the Apache License, Version 2.0 or the MIT
+license, at your option (LICENSE-APACHE, LICENSE-MIT), except for the
+word list credited below, which keeps its own licence.
+
+
+EFF Large Wordlist
+------------------
+
+src/dictionaries/eff-diceware.json, and its copy in the conformance kit
+(conformance/wordlists/eff-diceware.json), contain:
+
+  EFF Large Wordlist, copyright 2016 Electronic Frontier Foundation,
+  https://www.eff.org/dice, licensed under CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/
+
+The full licence text is in LICENSES/CC-BY-4.0.txt in the source
+repository.
+
+Source: https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt
+
+Changes: the list's 7,776 words are kept unchanged and in the same
+order. The five-digit dice number before each word was removed, and the
+words were converted to JSON: a "words" array, with "description",
+"source", "version", "wordCount" and "diceFormat" fields added to
+describe the list.
+
+This credit does not imply that the Electronic Frontier Foundation
+endorses jspassgen.

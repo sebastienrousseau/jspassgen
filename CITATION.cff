@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+cff-version: 1.2.0
+message: "If you use jspassgen in research or production write-ups, please cite it as below."
+type: software
+title: "jspassgen: JavaScript Password Generator"
+abstract: >-
+  Generates passwords and passphrases from the platform CSPRNG, as a
+  Node.js library, a command line, a web UI and Web Workers, with the
+  entropy of every result.
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien
+# The latest release. The release commit moves both fields with
+# package.json.
+version: "0.0.26"
+date-released: "2026-12-10"
+# Dual-licensed, at the user's option (LICENSE-APACHE, LICENSE-MIT).
+license:
+  - Apache-2.0
+  - MIT
+repository-code: "https://github.com/sebastienrousseau/jspassgen"
+url: "https://jspassgen.com"
+keywords:
+  - password
+  - password-generator
+  - passphrase
+  - diceware
+  - entropy
+  - csprng
+  - JavaScript

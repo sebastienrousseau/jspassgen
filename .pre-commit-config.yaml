@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+repos:
+  - repo: local
+    hooks:
+      - id: test
+        name: test suite
+        entry: npm test
+        language: system
+        pass_filenames: false
+      - id: trailing-whitespace
+        name: no trailing whitespace
+        entry: bash -c "git diff --cached --check"
+        language: system
+        pass_filenames: false

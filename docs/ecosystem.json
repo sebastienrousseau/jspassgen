@@ -64,7 +64,7 @@
       "kind": "sdk",
       "language": "Python",
       "repo": "jspassgen-sdk-python",
-      "purpose": "Native Python port of the core on the secrets module, proven by the conformance kit.",
+      "purpose": "Native Python port of the core on the secrets module: the random source port today; the generators follow, each proven by the vendored conformance kit.",
       "registry": {
         "type": "pypi",
         "ids": ["jspassgen"]
@@ -78,7 +78,7 @@
       "kind": "sdk",
       "language": "Rust",
       "repo": "jspassgen-sdk-rust",
-      "purpose": "Native Rust port of the core on the OS CSPRNG, proven by the conformance kit.",
+      "purpose": "Native Rust port of the core on the OS CSPRNG: the random source port today; the generators follow, each proven by the vendored conformance kit.",
       "registry": {
         "type": "crates",
         "ids": ["jspassgen"]
@@ -92,7 +92,7 @@
       "kind": "sdk",
       "language": "Java",
       "repo": "jspassgen-sdk-java",
-      "purpose": "Native Java port of the core on SecureRandom, proven by the conformance kit.",
+      "purpose": "Native Java port of the core on SecureRandom: the random source port today; the generators follow, each proven by the vendored conformance kit.",
       "registry": {
         "type": "maven",
         "ids": ["com.jspassgen:jspassgen"]
@@ -106,7 +106,7 @@
       "kind": "sdk",
       "language": ".NET",
       "repo": "jspassgen-sdk-dotnet",
-      "purpose": "Native .NET port of the core on RandomNumberGenerator, proven by the conformance kit.",
+      "purpose": "Native .NET port of the core on RandomNumberGenerator: the random source port today; the generators follow, each proven by the vendored conformance kit.",
       "registry": {
         "type": "nuget",
         "ids": ["Jspassgen"]
@@ -120,7 +120,7 @@
       "kind": "sdk",
       "language": "C++",
       "repo": "jspassgen-sdk-cpp",
-      "purpose": "Native C++17 port of the core on the OS CSPRNG, proven by the conformance kit.",
+      "purpose": "Native C++17 port of the core on the OS CSPRNG: the random source port today; the generators follow, each proven by the vendored conformance kit.",
       "registry": {
         "type": "github-release",
         "ids": ["jspassgen"]
@@ -140,7 +140,7 @@
         "ids": []
       },
       "versionFile": "VERSION",
-      "releaseAssets": [],
+      "releaseAssets": ["SHA256SUMS"],
       "status": "active"
     }
   ]

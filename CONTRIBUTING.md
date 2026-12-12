@@ -97,6 +97,39 @@ npm run build
 3. Feedback incorporated
 4. Final approval and merge
 
+### What a reviewer checks
+A reviewer approves a pull request only when every item below holds:
+
+- **Tests**: new or changed behaviour has a test that fails without the
+  change; `npm test`, `npm run test:core`, `npm run test:web` and
+  `npm run test:parity` pass.
+- **CSPRNG only**: every random draw goes through the
+  `RandomGeneratorPort` (Node.js `crypto.randomInt` and `randomBytes`,
+  Web Crypto `getRandomValues` with rejection sampling). No
+  `Math.random()`, no modulo of raw bytes, and no fallback when no
+  CSPRNG is available.
+- **Entropy accounting**: the bits and strength reported for a result
+  match how it was generated. A change to a generator updates its
+  entropy calculation; a change to the order of random draws
+  regenerates the conformance kit (`npm run conformance:generate`) and
+  is a breaking change for the SDK ports (ADR 0001).
+- **No new dependency**: `package.json` and `package-lock.json` gain
+  no package without the maintainer's approval of it by name, and
+  `packages/core` stays free of dependencies and platform imports
+  (`npm run verify:core`).
+- **Docs and changelog**: a user-visible change updates the README or
+  `docs/` and adds an entry under `[Unreleased]` in `CHANGELOG.md`.
+- **Security implications**: the change is weighed against the
+  [assurance case](https://github.com/sebastienrousseau/jspassgen/blob/main/docs/ASSURANCE_CASE.md):
+  what input it parses, what it logs, stores or copies, and whether a
+  secret can leave the machine. The pull request description calls out
+  anything security-relevant.
+- **Complexity ceilings**: each function written or changed stays
+  within cyclomatic complexity 10, cognitive complexity 15, Halstead
+  difficulty 30 and 60 lines, and each file within 500 lines; a
+  function already over a ceiling is not made worse.
+- **Sign-off**: every commit carries `Signed-off-by:` (`git commit -s`).
+
 ## Project Structure
 
 ```

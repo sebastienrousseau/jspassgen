@@ -1,3 +1,6 @@
+// Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 // Flat config, replacing .eslintrc.json and .eslintignore.
 //
 // ESLint 9 no longer reads eslintrc files, and passing one via --config
@@ -29,7 +32,7 @@ export default [
   },
   importPlugin.flatConfigs.recommended,
   {
-    files: ["*.js", "src/**/*.js"],
+    files: ["*.js", "src/**/*.js", "scripts/check-ecosystem.mjs"],
     languageOptions: {
       // `env: { es6: true, node: true }` has no flat-config equivalent;
       // the globals it supplied come from the `globals` package instead.

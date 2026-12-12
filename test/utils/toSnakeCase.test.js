@@ -1,3 +1,6 @@
+// Copyright © 2022-2026 JavaScript Password Generator (jspassgen). All rights reserved.
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+
 import { toSnakeCase } from "../../src/utils/strings.js";
 import { expect } from "chai";
 

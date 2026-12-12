@@ -46,7 +46,7 @@
     "jsdom": "31.0.1",
     "mkdirp": "^3.0.1",
     "mocha": "12.0.3",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "react": "19.3.1",
     "remark-cli": "^12.0.0",
     "remark-footnotes": "^5.0.0",
@@ -72,6 +72,7 @@
     "/index.js",
     "/index.d.ts",
     "/Makefile",
+    "/NOTICE",
     "/packages/core",
     "/src",
     "/types"
@@ -152,13 +153,14 @@
   },
   "scripts": {
     "build": "npm run format && npm run lint:fix && npm run lint:markdown && npm run build:jspassgen && cat ./package.json | grep -v '\"private\":' > dist/package.json && npm pack ./dist",
-    "build:jspassgen": "npm run clean:dist && npm run create:directory && npm run create:docs && npm run copy:index && npm run copy:src && npm run copy:packages && npm run copy:types && npm run copy:readme && npm run copy:license && npm run copy:makefile && npm run copy:copyright && npm run filesize:distribution",
+    "build:jspassgen": "npm run clean:dist && npm run create:directory && npm run create:docs && npm run copy:index && npm run copy:src && npm run copy:packages && npm run copy:types && npm run copy:readme && npm run copy:license && npm run copy:makefile && npm run copy:copyright && npm run copy:notice && npm run filesize:distribution",
     "clean": "rimraf .nyc_output coverage",
     "clean:dist": "rimraf \"dist/\"",
     "copy:copyright": "cp COPYRIGHT dist/",
     "copy:index": "cp index.js dist/",
     "copy:license": "cp LICENSE dist/",
     "copy:makefile": "cp Makefile dist/",
+    "copy:notice": "cp NOTICE dist/",
     "copy:packages": "mkdirp dist/packages/core && cp -R ./packages/core/src dist/packages/core/src && cp packages/core/package.json dist/packages/core/",
     "copy:readme": "cp README.md dist/",
     "copy:src": "cp -R ./src dist/src",
@@ -169,8 +171,8 @@
     "filesize:distribution": "filesizes dist/ > dist/Report.txt",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "eslint \"./*.js\" \"./src/**/*.js\"",
-    "lint:fix": "eslint \"./*.js\" \"./src/**/*.js\" --fix",
+    "lint": "eslint \"./*.js\" \"./src/**/*.js\" ./scripts/check-ecosystem.mjs",
+    "lint:fix": "eslint \"./*.js\" \"./src/**/*.js\" ./scripts/check-ecosystem.mjs --fix",
     "lint:markdown": "remark \"./*.md\" \"./src/**/*.md\" \"./.github/**/*.md\"",
     "lint:core": "eslint packages/core/src --config packages/core/eslint.config.js",
     "lint:web": "eslint src/ui/web --config src/ui/web/eslint.config.js",
@@ -200,7 +202,7 @@
     "conformance:check": "node scripts/conformance/generate.js --check"
   },
   "type": "module",
-  "version": "0.0.25",
+  "version": "0.0.26",
   "overrides": {
     "lodash": "^4.18.1",
     "mocha": {
@@ -243,6 +245,7 @@
       "src/**/*.test.js",
       "**/*.d.ts",
       "scripts/**",
+      "!scripts/check-ecosystem.mjs",
       "benchmarks/**",
       "src/workers/**",
       "src/ui/web/hooks/**",
@@ -259,7 +262,8 @@
     "include": [
       "src/**",
       "packages/core/src/**",
-      "index.js"
+      "index.js",
+      "scripts/check-ecosystem.mjs"
     ],
     "reporter": [
       "text",
