@@ -162,11 +162,12 @@ generators against it is each SDK's next step.
 Every member has shipped each completed lockstep release from 0.0.22,
 the suite's first lockstep release, through 0.0.25 across npm (core, CLI,
 MCP server and language server), PyPI, crates.io, Maven Central, NuGet,
-GitHub Releases (C++ SDK), and jspassgen.com. Tags for 0.0.26 on the four
-JavaScript packages await GitHub `npm` environment deployment approval,
-and 0.0.27 aligns documentation and workflows for the next suite release.
-The SDKs are early: each README's Capabilities at a glance says what
-works today.
+GitHub Releases (C++ SDK), and jspassgen.com. The four JavaScript
+packages (`jspassgen`, `jspassgen-cli`, `jspassgen-lsp`, and
+`jspassgen-mcp`) are published at 0.0.26 on npm and GitHub Releases while
+the five native SDKs and jspassgen.com remain at 0.0.25, and 0.0.27
+aligns documentation and workflows for the next suite release. The SDKs
+are early: each README's Capabilities at a glance says what works today.
 
 The Suite Consistency workflow checks the published suite daily, after
 each core release and on demand (ADR 0001, section 7):
