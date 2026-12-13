@@ -367,4 +367,4 @@ jspassgen/
 ## See Also
 
 - [API Reference](./API.md) - Core package API documentation
-- [Contributing Guide](./CONTRIBUTING.md) - Development guidelines
+- [Contributing Guide](../CONTRIBUTING.md) - Development guidelines

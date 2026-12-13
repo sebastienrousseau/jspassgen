@@ -8,7 +8,7 @@
       "kind": "core",
       "language": "JavaScript",
       "repo": "jspassgen",
-      "purpose": "Zero-dependency password and passphrase core, Node.js library, web UI and workers; source of the conformance kit.",
+      "purpose": "Password and passphrase core (zero-dependency packages/core), Node.js library, CLI, web UI and workers; source of the conformance kit.",
       "registry": {
         "type": "npm",
         "ids": ["@sebastienrousseau/jspassgen"]

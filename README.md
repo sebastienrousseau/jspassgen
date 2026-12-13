@@ -159,13 +159,14 @@ generators against it is each SDK's next step.
 | [`jspassgen-sdk-cpp`](https://github.com/sebastienrousseau/jspassgen-sdk-cpp) | Native C++17 port on the OS CSPRNG | C++ programs |
 | [`jspassgen.com`](https://github.com/sebastienrousseau/jspassgen.github.io) | Source of [jspassgen.com](https://jspassgen.com) | Evaluating the suite |
 
-Every member has shipped each version from 0.0.22, the suite's first
-lockstep release, to 0.0.26: the core, CLI, MCP server and language
-server on npm, the SDKs on PyPI, crates.io, Maven Central and NuGet, the
-C++ SDK as a GitHub release, and the site at jspassgen.com. Every member
-released 0.0.26, the suite's fifth lockstep release, on 2026-12-10, in
-the ADR's release order. The SDKs are early: each README's Capabilities
-at a glance says what works today.
+Every member has shipped each completed lockstep release from 0.0.22,
+the suite's first lockstep release, through 0.0.25 across npm (core, CLI,
+MCP server and language server), PyPI, crates.io, Maven Central, NuGet,
+GitHub Releases (C++ SDK), and jspassgen.com. Tags for 0.0.26 on the four
+JavaScript packages await GitHub `npm` environment deployment approval,
+and 0.0.27 aligns documentation and workflows for the next suite release.
+The SDKs are early: each README's Capabilities at a glance says what
+works today.
 
 The Suite Consistency workflow checks the published suite daily, after
 each core release and on demand (ADR 0001, section 7):
