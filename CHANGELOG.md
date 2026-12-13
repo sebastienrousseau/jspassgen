@@ -7,6 +7,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.27] - 2026-12-13
+
+### Fixed
+
+- Fix the broken relative `CONTRIBUTING.md` link in `docs/ARCHITECTURE.md`, clarify in `docs/ecosystem.json` that `packages/core` is the zero-dependency layer while the root CLI package carries three runtime dependencies, and update `README.md` so ecosystem publication claims match live registry state.
+- Update SHA-pinned GitHub Actions (`codeql-action` v4.39.6, `setup-node` v7.2.0, and `scorecard-action` v2.6.0) and regenerate the `conformance/` kit metadata for `0.0.27`.
+
 ## [0.0.26] - 2026-12-10
 
 ### Added
