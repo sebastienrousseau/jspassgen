@@ -6,7 +6,7 @@
 // every generated password must satisfy the generator's contract.
 
 import { expect } from "chai";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it } from "mocha";
 
 import { NodeCryptoRandom } from "../../src/adapters/node/index.js";
