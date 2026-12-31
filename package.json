@@ -216,7 +216,7 @@
     "chokidar": "^4.0.3",
     "source-map-js": "^1.2.2",
     "markdown-it": "^14.3.3",
-    "minimatch": "^11.0.22",
+    "minimatch": "^11.0.31",
     "glob": "^15.0.10",
     "cross-spawn": "^7.1.2"
   },
