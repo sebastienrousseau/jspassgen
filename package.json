@@ -210,11 +210,14 @@
     },
     "serialize-javascript": "^7.1.2",
     "brace-expansion": "^1.1.21",
+    "@eslint/eslintrc": {
+      "js-yaml": "^4.3.3"
+    },
     "chokidar": "^4.0.3",
     "source-map-js": "^1.2.2",
     "markdown-it": "^14.3.3",
-    "minimatch": "^11.0.10",
-    "glob": "^14.0.6",
+    "minimatch": "^11.0.22",
+    "glob": "^15.0.10",
     "cross-spawn": "^7.1.2"
   },
   "mocha": {
