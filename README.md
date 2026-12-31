@@ -165,9 +165,9 @@ MCP server and language server), PyPI, crates.io, Maven Central, NuGet,
 GitHub Releases (C++ SDK), and jspassgen.com. The four JavaScript
 packages (`jspassgen`, `jspassgen-cli`, `jspassgen-lsp`, and
 `jspassgen-mcp`) are published at 0.0.26 on npm and GitHub Releases while
-the five native SDKs and jspassgen.com remain at 0.0.25, and 0.0.27
-aligns documentation and workflows for the next suite release. The SDKs
-are early: each README's Capabilities at a glance says what works today.
+the five native SDKs and jspassgen.com remain at 0.0.25. The next suite
+release is 0.0.28. The SDKs are early: each README's Capabilities at a
+glance says what works today.
 
 The Suite Consistency workflow checks the published suite daily, after
 each core release and on demand (ADR 0001, section 7):

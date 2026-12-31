@@ -7,6 +7,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.28] - Unreleased
+
+### Security
+
+- Move the development tools off versions with published advisories:
+  `js-yaml` 4.3.3 (GHSA-2xrw-5p2q-h55j), `glob` 15.0.10
+  (GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v, GHSA-hp5p-9wvv-f553) and
+  `minimatch` 11.0.22 (GHSA-49wm-jrhm-7jr8, GHSA-2mvf-44v5-7m6v,
+  GHSA-x3pc-7mcg-p4r2). The npm package does not contain them.
+- Still open: GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g (`minimatch`)
+  and GHSA-w4g8-mp59-hhc3 (`glob`). Their fixes, `minimatch` 11.0.25 and
+  `glob` 15.0.14, are younger than the seven days this repository waits.
+
+### Changed
+
+- Update `rimraf` to 6.1.6 and `@babel/core` to 8.1.9.
+
 ## [0.0.27] - 2026-12-13
 
 ### Fixed
